@@ -1,0 +1,11 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "Live Preview",
+			"workspacePath": "d:\\Essentials\\Programming\\Projects\\Web Develop Projects\\portfolio",
+			"problemMatcher": [],
+			"label": "Live Preview: Run Server"
+		}
+	]
+}
