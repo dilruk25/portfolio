@@ -1,24 +1,64 @@
+"use client";
+
+import * as React from "react";
+import type { SkillCategoryId } from "@/lib/portfolio-data";
+import RainyWorkspace from "@/components/hero/RainyWorkspace";
+import TerminalWindow from "@/components/terminal/TerminalWindow";
+import SkillTree from "@/components/progression/SkillTree";
+import SkillCards from "@/components/skills/SkillCards";
+import ExperienceTimeline from "@/components/experience/ExperienceTimeline";
+import EducationTimeline from "@/components/education/EducationTimeline";
+import ProjectShowcase from "@/components/projects/ProjectShowcase";
+import ContactSection from "@/components/contact/ContactSection";
+
 export default function HomePage() {
+  const [terminalOpen, setTerminalOpen] = React.useState(false);
+  const [activeCategory, setActiveCategory] = React.useState<
+    SkillCategoryId | "all"
+  >("all");
+  const [selectedSkillId, setSelectedSkillId] = React.useState("java");
+
+  React.useEffect(() => {
+    const onOpenTerminal = () => setTerminalOpen(true);
+    window.addEventListener("portfolio:open-terminal", onOpenTerminal);
+    return () => {
+      window.removeEventListener("portfolio:open-terminal", onOpenTerminal);
+    };
+  }, []);
+
+  const handleInspectCategory = React.useCallback(
+    (categoryId: SkillCategoryId, firstSkillId?: string) => {
+      setActiveCategory(categoryId);
+      if (firstSkillId) setSelectedSkillId(firstSkillId);
+    },
+    []
+  );
+
   return (
-      <main>
-          <h1>Hi, I'm Dilruk 👋</h1>
-          <p>Backend Engineer (Spring Boot | Java | Microservices)</p>
+    <>
+      <RainyWorkspace onOpenTerminal={() => setTerminalOpen(true)} />
 
-          <section>
-              <h2>About Me</h2>
-              <p>
-                  I am a software engineer focused on backend systems and scalable architectures.
-              </p>
-          </section>
+      <TerminalWindow
+        open={terminalOpen}
+        onClose={() => setTerminalOpen(false)}
+      />
 
-          <section>
-              <h2>Highlights</h2>
-              <ul>
-                  <li>5+ years internship experience</li>
-                  <li>Spring Boot backend developer</li>
-                  <li>Working on real-world ticket booking system</li>
-              </ul>
-          </section>
-      </main>
-  )
+      <SkillTree
+        activeCategory={activeCategory}
+        onCategoryChange={setActiveCategory}
+        selectedSkillId={selectedSkillId}
+        onSelectSkill={setSelectedSkillId}
+      />
+
+      <SkillCards onInspectCategory={handleInspectCategory} />
+
+      <ExperienceTimeline />
+
+      <EducationTimeline />
+
+      <ProjectShowcase />
+
+      <ContactSection />
+    </>
+  );
 }

@@ -1,59 +1,102 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import {
-    NavigationMenu,
-    NavigationMenuItem,
-    NavigationMenuList,
-} from "@/components/ui/navigation-menu"
-import { animated, useSpring } from "@react-spring/web";
+import * as React from "react";
+import Link from "next/link";
+import { Menu, Terminal, X } from "lucide-react";
+import ThemeToggle from "@/components/theme/ThemeToggle";
+
+const NAV_LINKS = [
+  { href: "/#workspace", label: "Workspace" },
+  { href: "/#progression", label: "Progression" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#education", label: "Education" },
+  { href: "/#projects", label: "Projects" },
+  { href: "/#contact", label: "Contact" },
+];
 
 export default function Navbar() {
-    return (
-        <nav>
-            <h1 className="font-bold">d8l25</h1>
-            <NavAnimation />
+  const [mobileOpen, setMobileOpen] = React.useState(false);
 
-            <NavigationMenu>
-                <NavigationMenuList className="flex gap-6">
+  const openTerminal = () => {
+    setMobileOpen(false);
+    window.dispatchEvent(new CustomEvent("portfolio:open-terminal"));
+  };
 
-                    <NavigationMenuItem>
-                        <Link href="/">Home</Link>
-                    </NavigationMenuItem>
-
-                    <NavigationMenuItem>
-                        <Link href="/projects">Projects</Link>
-                    </NavigationMenuItem>
-
-                    <NavigationMenuItem>
-                        <Link href="/about">About</Link>
-                    </NavigationMenuItem>
-                </NavigationMenuList>
-            </NavigationMenu>
-        </nav>
-    )
-}
-
-export function NavAnimation() {
-    const styles = useSpring({
-        from: {
-            opacity: 0,
-            y: -50
-        },
-        to: {
-            opacity: 1,
-            y: 0
-        }
-    });
-
-    return (
-        <animated.div
-            style={{
-                opacity: styles.opacity,
-                transform: styles.y.to(y => `translateY(${y}px)`)
-            }}
+  return (
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-ctp-base/85 backdrop-blur-md">
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
+      >
+        <Link
+          href="/#workspace"
+          className="inline-flex items-center gap-1.5 font-mono text-sm font-bold tracking-tight text-ctp-text transition-colors hover:text-ctp-mauve"
         >
-            Hello React Spring
-        </animated.div>
-    );
+          <span className="text-ctp-mauve">/</span>
+          <span>dilruk</span>
+        </Link>
+
+        {/* Desktop Links */}
+        <ul className="hidden items-center gap-5 lg:flex">
+          {NAV_LINKS.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="text-xs font-medium text-ctp-subtext1 transition-colors hover:text-ctp-teal"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openTerminal}
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-ctp-mantle px-3 py-1 font-mono text-xs text-ctp-teal transition-colors hover:border-ctp-teal/70"
+          >
+            <Terminal className="size-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">Terminal</span>
+          </button>
+
+          <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-ctp-mantle text-ctp-text lg:hidden"
+          >
+            {mobileOpen ? (
+              <X className="size-4" aria-hidden="true" />
+            ) : (
+              <Menu className="size-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div className="border-t border-border/80 bg-ctp-mantle px-4 py-3 lg:hidden">
+          <ul className="grid grid-cols-2 gap-2">
+            {NAV_LINKS.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="block rounded-lg px-3 py-2 text-sm text-ctp-subtext1 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
+  );
 }

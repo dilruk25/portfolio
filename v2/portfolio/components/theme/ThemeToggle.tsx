@@ -1,0 +1,46 @@
+"use client";
+
+import { Monitor, Moon, Sun } from "lucide-react";
+import { useTheme, type ThemeMode } from "@/components/theme/ThemeProvider";
+import { cn } from "@/lib/utils";
+
+const OPTIONS: { value: ThemeMode; label: string; icon: typeof Monitor }[] = [
+  { value: "system", label: "System", icon: Monitor },
+  { value: "light", label: "Latte", icon: Sun },
+  { value: "dark", label: "Mocha", icon: Moon },
+];
+
+export default function ThemeToggle() {
+  const { mode, setMode } = useTheme();
+
+  return (
+    <div
+      role="group"
+      aria-label="Theme mode"
+      className="inline-flex items-center rounded-full border border-border bg-ctp-mantle/80 p-0.5 backdrop-blur-sm"
+    >
+      {OPTIONS.map(({ value, label, icon: Icon }) => {
+        const active = mode === value;
+        return (
+          <button
+            key={value}
+            type="button"
+            onClick={() => setMode(value)}
+            aria-pressed={active}
+            aria-label={`Use ${label} theme`}
+            title={`${label} theme`}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-mauve",
+              active
+                ? "bg-ctp-surface0 text-ctp-mauve shadow-xs"
+                : "text-ctp-subtext0 hover:text-ctp-text"
+            )}
+          >
+            <Icon className="size-3.5" aria-hidden="true" />
+            <span className="hidden sm:inline">{label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}

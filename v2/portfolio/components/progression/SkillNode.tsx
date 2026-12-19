@@ -1,0 +1,66 @@
+"use client";
+
+import type { SkillNodeData } from "@/lib/portfolio-data";
+import { cn } from "@/lib/utils";
+
+interface SkillNodeProps {
+  skill: SkillNodeData;
+  accentVar: string;
+  selected: boolean;
+  connected: boolean;
+  dimmed: boolean;
+  onSelect: (skillId: string) => void;
+}
+
+export default function SkillNode({
+  skill,
+  accentVar,
+  selected,
+  connected,
+  dimmed,
+  onSelect,
+}: SkillNodeProps) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(skill.id)}
+      aria-pressed={selected}
+      className={cn(
+        "group relative inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-mauve sm:text-sm",
+        selected
+          ? "border-ctp-mauve bg-ctp-surface0 text-ctp-text shadow-sm"
+          : connected
+            ? "border-ctp-teal/70 bg-ctp-mantle text-ctp-text"
+            : "border-border bg-ctp-base/75 text-ctp-subtext1 hover:border-ctp-surface2 hover:text-ctp-text",
+        dimmed && "opacity-45 hover:opacity-90"
+      )}
+      style={
+        selected
+          ? { boxShadow: `0 0 0 1px ${accentVar}, 0 8px 20px -12px ${accentVar}` }
+          : undefined
+      }
+    >
+      <span
+        className="size-2 shrink-0 rounded-full transition-transform group-hover:scale-125"
+        style={{ backgroundColor: accentVar }}
+        aria-hidden="true"
+      />
+      <span>{skill.name}</span>
+      <span
+        title={
+          skill.evidenceKind === "documented"
+            ? "Documented evidence"
+            : "Inferred architectural progression"
+        }
+        className={cn(
+          "ml-0.5 rounded px-1 py-0.5 font-mono text-[10px]",
+          skill.evidenceKind === "documented"
+            ? "bg-ctp-teal/15 text-ctp-teal"
+            : "bg-ctp-surface0 text-ctp-subtext0"
+        )}
+      >
+        {skill.evidenceKind === "documented" ? "doc" : "path"}
+      </span>
+    </button>
+  );
+}
