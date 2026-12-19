@@ -30,7 +30,7 @@ export default function ThemeToggle() {
             aria-label={`Use ${label} theme`}
             title={`${label} theme`}
             className={cn(
-              "inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-mauve",
+              "inline-flex items-center gap-1 rounded-full px-1.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-mauve sm:px-2",
               active
                 ? "bg-ctp-surface0 text-ctp-mauve shadow-xs"
                 : "text-ctp-subtext0 hover:text-ctp-text"

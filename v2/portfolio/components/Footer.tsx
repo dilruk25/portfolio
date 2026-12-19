@@ -3,7 +3,7 @@ import { ArrowUp } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-ctp-crust/80">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 text-xs text-ctp-subtext0 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl flex-col items-start gap-2 px-4 py-5 text-xs text-ctp-subtext0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-6 lg:px-8">
         <p className="font-mono">
           <span className="text-ctp-mauve">/</span> Dilruk Jayasinghe ·
           Catppuccin Mocha &amp; Latte

@@ -168,11 +168,11 @@
 
   html {
     scroll-behavior: smooth;
-    @apply font-sans;
+    @apply overflow-x-clip font-sans;
   }
 
   body {
-    @apply bg-background text-foreground antialiased selection:bg-ctp-mauve/25 selection:text-ctp-text;
+    @apply overflow-x-clip bg-background text-foreground antialiased selection:bg-ctp-mauve/25 selection:text-ctp-text;
   }
 }
 

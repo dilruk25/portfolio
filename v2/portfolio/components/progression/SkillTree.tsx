@@ -45,7 +45,7 @@ export default function SkillTree({
   return (
     <section
       id="progression"
-      className="border-t border-border/60 py-16 md:py-24"
+      className="border-t border-border/60 py-12 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
@@ -114,8 +114,8 @@ export default function SkillTree({
         </div>
 
         {/* Graph + Evidence Timeline */}
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          <div className="space-y-4">
+        <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <div className="min-w-0 space-y-4">
             {visibleCategories.map((category) => {
               const categorySkills = SKILLS.filter(
                 (s) => s.categoryId === category.id
@@ -124,7 +124,7 @@ export default function SkillTree({
               return (
                 <div
                   key={category.id}
-                  className="rounded-2xl border border-border bg-ctp-mantle/80 p-4 sm:p-5"
+                  className="min-w-0 rounded-2xl border border-border bg-ctp-mantle/80 p-3.5 sm:p-5"
                 >
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <h3 className="flex items-center gap-2 text-sm font-semibold text-ctp-text">
@@ -150,7 +150,7 @@ export default function SkillTree({
                       const isDimmed = !relatedSet.has(skill.id);
 
                       return (
-                        <div key={skill.id} className="inline-flex items-center gap-2">
+                        <div key={skill.id} className="inline-flex max-w-full items-center gap-1.5 sm:gap-2">
                           <SkillNode
                             skill={skill}
                             accentVar={category.accentVar}
@@ -174,7 +174,7 @@ export default function SkillTree({
             })}
           </div>
 
-          <div className="lg:sticky lg:top-20">
+          <div className="min-w-0 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto">
             <SkillTimeline
               skill={selectedSkill}
               onSelectSkill={onSelectSkill}

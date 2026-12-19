@@ -8,7 +8,7 @@ export default function EducationTimeline() {
   return (
     <section
       id="education"
-      className="border-t border-border/60 py-16 md:py-24"
+      className="border-t border-border/60 py-12 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
@@ -21,7 +21,7 @@ export default function EducationTimeline() {
           </h2>
         </div>
 
-        <div className="mt-10 space-y-6 border-l-2 border-ctp-surface1 pl-6 sm:pl-8">
+        <div className="mt-10 space-y-6 border-l-2 border-ctp-surface1 pl-4 sm:pl-8">
           {EDUCATION.map((edu) => (
             <motion.article
               key={edu.id}
@@ -29,15 +29,15 @@ export default function EducationTimeline() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35 }}
-              className="relative rounded-2xl border border-border bg-ctp-mantle/90 p-6 sm:p-7"
+              className="relative min-w-0 rounded-2xl border border-border bg-ctp-mantle/90 p-4 sm:p-7"
             >
               <span
-                className="absolute -left-[33px] top-7 size-3.5 rounded-full border-2 border-ctp-base bg-ctp-teal sm:-left-[41px]"
+                className="absolute -left-[23px] top-6 size-3.5 rounded-full border-2 border-ctp-base bg-ctp-teal sm:-left-[41px] sm:top-7"
                 aria-hidden="true"
               />
 
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
+                <div className="min-w-0">
                   <h3 className="text-xl font-semibold text-ctp-text">
                     {edu.institution}
                   </h3>

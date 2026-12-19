@@ -18,23 +18,23 @@ export default function RainyWorkspace({
       id="workspace"
       className="relative flex min-h-[calc(100svh-3.5rem)] w-full flex-col justify-center overflow-hidden bg-ctp-base pb-8 lg:pb-0"
     >
-      {/* Full-bleed borderless anime workspace */}
-      <div className="relative w-full">
+      {/* Full-bleed borderless anime workspace capped to viewport height */}
+      <div className="relative mx-auto w-full max-w-[calc((100svh-3.5rem)*16/9)]">
         <WorkspaceScene onOpenTerminal={onOpenTerminal} />
 
         {/* Desktop overlay placed in the calm left negative space */}
-        <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:items-center lg:px-8 lg:pt-0">
+        <div className="mx-auto max-w-6xl px-3.5 pt-6 sm:px-6 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:items-center lg:px-8 lg:pt-0">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="flex max-w-md flex-col items-start gap-4 lg:pointer-events-auto"
+            className="flex min-w-0 max-w-md flex-col items-start gap-3.5 sm:gap-4 lg:pointer-events-auto lg:max-w-[36%] xl:max-w-md"
           >
-            <div className="space-y-2.5">
-              <h1 className="text-3xl font-bold tracking-tight text-ctp-text sm:text-4xl lg:text-5xl">
+            <div className="space-y-2 sm:space-y-2.5">
+              <h1 className="text-2xl font-bold tracking-tight text-ctp-text sm:text-4xl lg:text-[2.25rem] xl:text-5xl">
                 {IDENTITY.name}
               </h1>
-              <p className="font-mono text-sm font-medium text-ctp-teal sm:text-base">
+              <p className="font-mono text-xs font-medium text-ctp-teal sm:text-base">
                 <span className="block">
                   Software Engineer | Backend-focused
                 </span>
@@ -46,7 +46,7 @@ export default function RainyWorkspace({
               {IDENTITY.intro}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex w-full flex-col items-stretch gap-2.5 pt-1 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <Button
                 type="button"
                 size="lg"

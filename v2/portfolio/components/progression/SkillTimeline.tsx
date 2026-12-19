@@ -44,7 +44,7 @@ export default function SkillTimeline({
   return (
     <aside
       aria-label="Selected technology details"
-      className="flex flex-col gap-5 rounded-2xl border border-border bg-ctp-mantle/90 p-5 shadow-sm"
+      className="flex flex-col gap-4 rounded-2xl border border-border bg-ctp-mantle/90 p-4 shadow-sm sm:gap-5 sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/80 pb-4">
         <div>
@@ -136,7 +136,7 @@ export default function SkillTimeline({
           <p className="font-mono text-[11px] text-ctp-subtext0">
             Progression path:
           </p>
-          <p className="mt-1 font-mono text-xs text-ctp-text">
+          <p className="mt-1 font-mono text-xs break-words text-ctp-text">
             {category.progressionPath.join(" → ")}
           </p>
         </div>

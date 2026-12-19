@@ -24,13 +24,13 @@ const TONE_CLASS: Record<NonNullable<TerminalLine["tone"]>, string> = {
 
 export default function TerminalOutput({ entries }: TerminalOutputProps) {
   return (
-    <div className="space-y-4 font-mono text-xs leading-relaxed sm:text-sm">
+    <div className="space-y-4 overflow-x-hidden font-mono text-xs leading-relaxed sm:text-sm">
       {entries.map((entry) => (
         <div key={entry.id} className="space-y-1">
           {entry.promptCommand !== undefined && (
-            <div className="flex items-center gap-2 text-ctp-subtext1">
-              <span className="text-ctp-teal">dilruk@workspace:~$</span>
-              <span className="text-ctp-text">{entry.promptCommand}</span>
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-ctp-subtext1">
+              <span className="shrink-0 text-ctp-teal">dilruk@workspace:~$</span>
+              <span className="break-all text-ctp-text">{entry.promptCommand}</span>
             </div>
           )}
           <div className="space-y-0.5 pl-0.5">
@@ -47,7 +47,7 @@ export default function TerminalOutput({ entries }: TerminalOutputProps) {
                     href={line.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-1 underline decoration-ctp-teal/50 underline-offset-4 hover:text-ctp-teal"
+                    className="inline-flex max-w-full flex-wrap items-center gap-1 break-all underline decoration-ctp-teal/50 underline-offset-4 hover:text-ctp-teal sm:break-words"
                   >
                     <span>{line.text}</span>
                     <ExternalLink className="size-3 shrink-0" aria-hidden="true" />

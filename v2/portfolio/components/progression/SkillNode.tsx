@@ -26,7 +26,7 @@ export default function SkillNode({
       onClick={() => onSelect(skill.id)}
       aria-pressed={selected}
       className={cn(
-        "group relative inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-mauve sm:text-sm",
+        "group relative inline-flex max-w-full items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-left text-xs font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ctp-mauve sm:gap-2 sm:px-3 sm:py-2 sm:text-sm",
         selected
           ? "border-ctp-mauve bg-ctp-surface0 text-ctp-text shadow-sm"
           : connected
@@ -45,7 +45,7 @@ export default function SkillNode({
         style={{ backgroundColor: accentVar }}
         aria-hidden="true"
       />
-      <span>{skill.name}</span>
+      <span className="min-w-0 break-words">{skill.name}</span>
       <span
         title={
           skill.evidenceKind === "documented"
@@ -53,7 +53,7 @@ export default function SkillNode({
             : "Inferred architectural progression"
         }
         className={cn(
-          "ml-0.5 rounded px-1 py-0.5 font-mono text-[10px]",
+          "ml-0.5 shrink-0 rounded px-1 py-0.5 font-mono text-[10px]",
           skill.evidenceKind === "documented"
             ? "bg-ctp-teal/15 text-ctp-teal"
             : "bg-ctp-surface0 text-ctp-subtext0"

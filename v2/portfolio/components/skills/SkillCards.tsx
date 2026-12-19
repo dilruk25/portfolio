@@ -33,7 +33,7 @@ export default function SkillCards({ onInspectCategory }: SkillCardsProps) {
   return (
     <section
       id="skills"
-      className="border-t border-border/60 py-16 md:py-24"
+      className="border-t border-border/60 py-12 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
@@ -49,7 +49,7 @@ export default function SkillCards({ onInspectCategory }: SkillCardsProps) {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_CATEGORIES.map((category, index) => {
             const Icon = CATEGORY_ICON[category.id];
             const items = SKILLS.filter((s) => s.categoryId === category.id);
@@ -62,9 +62,9 @@ export default function SkillCards({ onInspectCategory }: SkillCardsProps) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.35, delay: index * 0.05 }}
-                className="group flex flex-col justify-between rounded-2xl border border-border bg-ctp-mantle p-6 transition-colors hover:border-ctp-surface2"
+                className="group flex min-w-0 flex-col justify-between rounded-2xl border border-border bg-ctp-mantle p-4 transition-colors hover:border-ctp-surface2 sm:p-6"
               >
-                <div className="space-y-4">
+                <div className="min-w-0 space-y-4">
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-ctp-base"

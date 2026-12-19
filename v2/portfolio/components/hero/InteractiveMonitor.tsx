@@ -29,7 +29,7 @@ export default function InteractiveMonitor({
       </span>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-3.5 right-2 inline-flex items-center gap-1.5 rounded-full bg-ctp-crust/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ctp-teal opacity-85 shadow-sm backdrop-blur-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100"
+        className="pointer-events-none absolute -top-3.5 right-2 hidden items-center gap-1.5 rounded-full bg-ctp-crust/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ctp-teal opacity-85 shadow-sm backdrop-blur-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100 sm:inline-flex"
       >
         <Terminal className="size-3" />
         <span>open terminal</span>

@@ -27,7 +27,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-border/80 bg-ctp-base/85 backdrop-blur-md">
       <nav
         aria-label="Primary navigation"
-        className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
+        className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8"
       >
         <Link
           href="/#workspace"
@@ -52,11 +52,11 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={openTerminal}
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-ctp-mantle px-3 py-1 font-mono text-xs text-ctp-teal transition-colors hover:border-ctp-teal/70"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-ctp-mantle px-2.5 py-1.5 font-mono text-xs text-ctp-teal transition-colors hover:border-ctp-teal/70 sm:px-3 sm:py-1"
           >
             <Terminal className="size-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Terminal</span>

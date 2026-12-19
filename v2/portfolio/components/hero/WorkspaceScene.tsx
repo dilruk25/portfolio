@@ -189,6 +189,10 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-ctp-base via-ctp-base/80 to-transparent"
       />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden xl:block absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-ctp-base to-transparent"
+      />
 
       {/* Interactive Monitor Hotspot (coords tuned per theme illustration) */}
       <InteractiveMonitor

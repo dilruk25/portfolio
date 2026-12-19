@@ -43,7 +43,7 @@ export default function ProjectShowcase() {
   return (
     <section
       id="projects"
-      className="border-t border-border/60 py-16 md:py-24"
+      className="border-t border-border/60 py-12 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -83,7 +83,7 @@ export default function ProjectShowcase() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {visibleProjects.map((project, index) => {
             const expanded = expandedId === project.id;
             return (
@@ -93,16 +93,16 @@ export default function ProjectShowcase() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.35, delay: index * 0.04 }}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-ctp-mantle/90 p-6 transition-colors hover:border-ctp-surface2"
+                className="flex min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-border bg-ctp-mantle/90 p-4 transition-colors hover:border-ctp-surface2 sm:p-6"
               >
-                <div>
-                  <div className="mb-5 flex items-center justify-between rounded-xl border border-border/70 bg-ctp-crust/80 px-4 py-3 font-mono text-xs">
-                    <span className="truncate text-ctp-subtext0">
+                <div className="min-w-0">
+                  <div className="mb-5 flex min-w-0 items-center justify-between gap-2 rounded-xl border border-border/70 bg-ctp-crust/80 px-3 py-2.5 font-mono text-xs sm:px-4 sm:py-3">
+                    <span className="min-w-0 truncate text-ctp-subtext0">
                       ~/projects/{project.id}
                     </span>
                     <span
                       className={cn(
-                        "rounded-full border px-2.5 py-0.5 text-[11px]",
+                        "shrink-0 rounded-full border px-2.5 py-0.5 text-[11px]",
                         SCOPE_BADGE[project.scope]
                       )}
                     >
@@ -110,13 +110,13 @@ export default function ProjectShowcase() {
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-semibold text-ctp-text">
+                  <h3 className="text-xl font-semibold break-words text-ctp-text">
                     {project.name}
                   </h3>
-                  <p className="mt-1 font-mono text-xs text-ctp-teal">
+                  <p className="mt-1 font-mono text-xs break-words text-ctp-teal">
                     {project.purpose}
                   </p>
-                  <p className="mt-3 text-sm leading-relaxed text-ctp-subtext1">
+                  <p className="mt-3 text-sm leading-relaxed break-words text-ctp-subtext1">
                     {project.description}
                   </p>
 
@@ -138,11 +138,11 @@ export default function ProjectShowcase() {
                       </h4>
                       <ul className="mt-1.5 space-y-1 text-ctp-subtext1">
                         {project.highlights.map((item) => (
-                          <li key={item} className="flex gap-2">
-                            <span className="text-ctp-teal" aria-hidden="true">
+                          <li key={item} className="flex min-w-0 gap-2">
+                            <span className="shrink-0 text-ctp-teal" aria-hidden="true">
                               /
                             </span>
-                            <span>{item}</span>
+                            <span className="min-w-0 break-words">{item}</span>
                           </li>
                         ))}
                       </ul>

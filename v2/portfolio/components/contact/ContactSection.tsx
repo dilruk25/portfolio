@@ -21,7 +21,7 @@ const LINK_ICON: Record<string, typeof GitBranch> = {
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="border-t border-border/60 py-16 md:py-24">
+    <section id="contact" className="border-t border-border/60 py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
           <p className="inline-flex items-center gap-2 font-mono text-xs text-ctp-teal uppercase">
@@ -37,7 +37,7 @@ export default function ContactSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CONTACT_LINKS.map((item) => {
             const Icon = LINK_ICON[item.id] ?? ExternalLink;
             const isMail = item.href.startsWith("mailto:");
@@ -48,7 +48,7 @@ export default function ContactSection() {
                 href={item.href}
                 target={isMail ? undefined : "_blank"}
                 rel={isMail ? undefined : "noreferrer noopener"}
-                className="group flex items-center justify-between rounded-2xl border border-border bg-ctp-mantle p-5 transition-colors hover:border-ctp-teal/70"
+                className="group flex min-w-0 items-center justify-between rounded-2xl border border-border bg-ctp-mantle p-4 transition-colors hover:border-ctp-teal/70 sm:p-5"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
                   <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-ctp-base text-ctp-mauve transition-colors group-hover:text-ctp-teal">
@@ -72,7 +72,7 @@ export default function ContactSection() {
           })}
         </div>
 
-        <div className="mt-12 rounded-2xl border border-border bg-ctp-crust px-5 py-4 font-mono text-xs text-ctp-subtext1 sm:text-sm">
+        <div className="mt-12 rounded-2xl border border-border bg-ctp-crust px-4 py-3.5 font-mono text-xs break-words text-ctp-subtext1 sm:px-5 sm:py-4 sm:text-sm">
           <span className="text-ctp-teal">dilruk@portfolio:~$</span>{" "}
           <span className="text-ctp-text">Let&apos;s build something meaningful.</span>
           <span

@@ -142,7 +142,7 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-ctp-crust/80 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ctp-crust/80 p-2 backdrop-blur-md sm:p-6"
           onClick={onClose}
         >
           <motion.div
@@ -151,43 +151,43 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="flex h-[min(86vh,680px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-ctp-surface1 bg-ctp-mantle shadow-2xl"
+            className="flex h-[min(86dvh,680px)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-ctp-surface1 bg-ctp-mantle shadow-2xl"
           >
             {/* Window Title Bar */}
-            <div className="flex items-center justify-between border-b border-border bg-ctp-crust px-4 py-3">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2 border-b border-border bg-ctp-crust px-3.5 py-2.5 sm:px-4 sm:py-3">
+              <div className="flex min-w-0 items-center gap-2">
                 <button
                   type="button"
                   onClick={onClose}
                   aria-label="Close terminal"
-                  className="size-3 rounded-full bg-ctp-red transition-opacity hover:opacity-80"
+                  className="size-3 shrink-0 rounded-full bg-ctp-red transition-opacity hover:opacity-80"
                 />
-                <span className="size-3 rounded-full bg-ctp-yellow" aria-hidden="true" />
-                <span className="size-3 rounded-full bg-ctp-green" aria-hidden="true" />
-                <span className="ml-2 inline-flex items-center gap-1.5 font-mono text-xs text-ctp-subtext1">
-                  <Terminal className="size-3.5 text-ctp-teal" aria-hidden="true" />
-                  dilruk@workspace: ~/portfolio
+                <span className="size-3 shrink-0 rounded-full bg-ctp-yellow" aria-hidden="true" />
+                <span className="size-3 shrink-0 rounded-full bg-ctp-green" aria-hidden="true" />
+                <span className="ml-1.5 inline-flex min-w-0 items-center gap-1.5 truncate font-mono text-xs text-ctp-subtext1 sm:ml-2">
+                  <Terminal className="size-3.5 shrink-0 text-ctp-teal" aria-hidden="true" />
+                  <span className="truncate">dilruk@workspace: ~/portfolio</span>
                 </span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Return to portfolio"
-                className="inline-flex items-center gap-1 rounded-md border border-border px-2.5 py-1 font-mono text-xs text-ctp-subtext1 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text focus-visible:outline-2 focus-visible:outline-ctp-mauve"
+                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border px-2.5 py-1 font-mono text-xs text-ctp-subtext1 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text focus-visible:outline-2 focus-visible:outline-ctp-mauve"
               >
                 <X className="size-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Exit</span>
               </button>
             </div>
 
-            {/* Quick-Tap Command Chips (great for mobile & discoverability) */}
-            <div className="flex flex-wrap gap-1.5 border-b border-border/70 bg-ctp-base/60 px-4 py-2.5">
+            {/* Quick-Tap Command Chips (horizontally scrollable on mobile) */}
+            <div className="flex flex-nowrap gap-1.5 overflow-x-auto border-b border-border/70 bg-ctp-base/60 px-3.5 py-2 sm:flex-wrap sm:px-4 sm:py-2.5">
               {ALLOWED_COMMANDS.map((cmd) => (
                 <button
                   key={cmd}
                   type="button"
                   onClick={() => runCommand(cmd)}
-                  className="rounded-md border border-border bg-ctp-mantle px-2 py-0.5 font-mono text-xs text-ctp-subtext1 transition-colors hover:border-ctp-teal/70 hover:text-ctp-teal focus-visible:outline-2 focus-visible:outline-ctp-mauve"
+                  className="shrink-0 rounded-md border border-border bg-ctp-mantle px-2.5 py-1 font-mono text-xs text-ctp-subtext1 transition-colors hover:border-ctp-teal/70 hover:text-ctp-teal focus-visible:outline-2 focus-visible:outline-ctp-mauve sm:py-0.5"
                 >
                   {cmd}
                 </button>
@@ -197,7 +197,7 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
             {/* Scrollable Output */}
             <div
               ref={scrollRef}
-              className="flex-1 overflow-y-auto px-4 py-4 sm:px-6"
+              className="flex-1 overflow-y-auto px-3 py-3 sm:px-6 sm:py-4"
               onClick={() => inputRef.current?.focus()}
             >
               <TerminalOutput entries={entries} />
@@ -209,14 +209,14 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
                 e.preventDefault();
                 runCommand(input);
               }}
-              className="border-t border-border bg-ctp-crust px-4 py-3 sm:px-6"
+              className="border-t border-border bg-ctp-crust px-3 py-2.5 sm:px-6 sm:py-3"
             >
               <div className="flex items-center gap-2 font-mono text-xs sm:text-sm">
                 <label
                   htmlFor="workspace-terminal-input"
                   className="shrink-0 text-ctp-teal"
                 >
-                  dilruk@workspace:~$
+                  <span className="hidden sm:inline">dilruk@workspace:</span>~$
                 </label>
                 <input
                   id="workspace-terminal-input"
@@ -225,7 +225,7 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={handleKeyDown}
-                  placeholder="type a command (e.g. whoami, music, secret)..."
+                  placeholder="type command (help, music)..."
                   autoComplete="off"
                   autoCapitalize="off"
                   spellCheck={false}
