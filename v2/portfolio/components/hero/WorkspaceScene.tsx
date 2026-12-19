@@ -179,7 +179,7 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
       {/* Blinking terminal cursor glow on screen */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-[62.5%] left-[49.5%] h-[1.8%] w-[0.55%] bg-ctp-teal animate-code-cursor dark:top-[57.8%] dark:left-[79.2%]"
+        className="pointer-events-none absolute top-[66.2%] left-[49.7%] h-[1.6%] w-[0.5%] -rotate-2 bg-ctp-teal animate-code-cursor dark:top-[57.8%] dark:left-[79.2%] dark:rotate-0"
       />
 
       {/* Seamless edge fades so scene blends borderlessly into background */}
