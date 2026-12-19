@@ -35,7 +35,10 @@ export default function RainyWorkspace({
                 {IDENTITY.name}
               </h1>
               <p className="font-mono text-sm font-medium text-ctp-teal sm:text-base">
-                {IDENTITY.tagline}
+                <span className="block">
+                  Software Engineer | Backend-focused
+                </span>
+                <span className="block">Full-stack curious</span>
               </p>
             </div>
 
