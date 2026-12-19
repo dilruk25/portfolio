@@ -40,7 +40,7 @@ test("terminal autocomplete matches command prefixes", () => {
   assert.deepEqual(getMatchingCommands("mu"), ["music"]);
 });
 
-test("portfolio data includes d8l25, Mahinda College, valid graph links, and zero placeholder leaks", () => {
+test("portfolio data includes verified projects, Mahinda College, valid graph links, and zero placeholder leaks", () => {
   assert.equal(IDENTITY.shortHandle, "d8l25");
   assert.ok(
     EDUCATION.some((edu) => edu.institution.includes("Mahinda College")),
@@ -57,6 +57,25 @@ test("portfolio data includes d8l25, Mahinda College, valid graph links, and zer
   const categoryIds = new Set(SKILL_CATEGORIES.map((c) => c.id));
   const projectIds = new Set(PROJECTS.map((p) => p.id));
   const expIds = new Set(EXPERIENCE.map((e) => e.id));
+
+  for (const requiredId of [
+    "occacia",
+    "ticketcorner",
+    "booktrail",
+    "community-care",
+    "plane-booking",
+    "life-below-water",
+    "adaptive-traffic-signal",
+  ]) {
+    assert.ok(projectIds.has(requiredId), `Missing project ${requiredId}`);
+  }
+
+  for (const mlSkillId of ["python", "jupyter", "reinforcement-learning"]) {
+    assert.ok(skillIds.has(mlSkillId), `Missing AI/ML skill ${mlSkillId}`);
+  }
+
+  const communityCare = PROJECTS.find((p) => p.id === "community-care");
+  assert.ok(communityCare?.technologies.includes("Flutter"));
 
   for (const skill of SKILLS) {
     assert.ok(categoryIds.has(skill.categoryId), `Bad category on ${skill.id}`);

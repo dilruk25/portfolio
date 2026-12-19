@@ -8,23 +8,52 @@ interface WorkspaceSceneProps {
   onOpenTerminal: () => void;
 }
 
-const RAIN_STREAKS = [
-  { x: 18, y: 12, dur: "1.3s", delay: "0s" },
-  { x: 46, y: 26, dur: "1.55s", delay: "0.35s" },
-  { x: 78, y: 8, dur: "1.25s", delay: "0.7s" },
-  { x: 112, y: 34, dur: "1.45s", delay: "0.15s" },
-  { x: 146, y: 18, dur: "1.6s", delay: "0.95s" },
-  { x: 182, y: 42, dur: "1.35s", delay: "0.45s" },
-  { x: 216, y: 14, dur: "1.5s", delay: "0.2s" },
-  { x: 254, y: 30, dur: "1.4s", delay: "0.85s" },
-  { x: 292, y: 10, dur: "1.65s", delay: "1.05s" },
-  { x: 326, y: 38, dur: "1.3s", delay: "0.55s" },
-  { x: 358, y: 20, dur: "1.5s", delay: "0.1s" },
-  { x: 388, y: 48, dur: "1.4s", delay: "0.75s" },
-  { x: 130, y: 92, dur: "1.45s", delay: "0.6s" },
-  { x: 240, y: 84, dur: "1.35s", delay: "1.2s" },
-  { x: 340, y: 96, dur: "1.55s", delay: "0.4s" },
+const WINDOW_RAIN = [
+  { x: 1120, y: 20, dur: "1.25s", delay: "0s" },
+  { x: 1185, y: 110, dur: "1.45s", delay: "0.35s" },
+  { x: 1215, y: 40, dur: "1.35s", delay: "0.8s" },
+  { x: 1345, y: 25, dur: "1.3s", delay: "0.15s" },
+  { x: 1395, y: 145, dur: "1.5s", delay: "0.6s" },
+  { x: 1445, y: 65, dur: "1.25s", delay: "0.95s" },
+  { x: 1495, y: 210, dur: "1.4s", delay: "0.25s" },
+  { x: 1585, y: 35, dur: "1.35s", delay: "0.5s" },
+  { x: 1635, y: 165, dur: "1.55s", delay: "0.1s" },
+  { x: 1685, y: 80, dur: "1.3s", delay: "0.75s" },
+  { x: 1735, y: 195, dur: "1.45s", delay: "0.4s" },
+  { x: 1780, y: 45, dur: "1.4s", delay: "1.05s" },
+  { x: 1850, y: 130, dur: "1.35s", delay: "0.2s" },
+  { x: 1885, y: 280, dur: "1.5s", delay: "0.65s" },
+  { x: 1845, y: 410, dur: "1.4s", delay: "0.9s" },
+  { x: 1330, y: 290, dur: "1.45s", delay: "0.45s" },
+  { x: 1465, y: 280, dur: "1.35s", delay: "1.15s" },
+  { x: 1605, y: 255, dur: "1.5s", delay: "0.3s" },
 ];
+
+function RainStreaks() {
+  return (
+    <>
+      {WINDOW_RAIN.map((drop, i) => (
+        <line
+          key={i}
+          x1={drop.x}
+          y1={drop.y}
+          x2={drop.x - 18}
+          y2={drop.y + 46}
+          stroke="var(--ctp-sky)"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          className="animate-rain-drop"
+          style={
+            {
+              "--rain-dur": drop.dur,
+              "--rain-delay": drop.delay,
+            } as React.CSSProperties
+          }
+        />
+      ))}
+    </>
+  );
+}
 
 export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) {
   return (
@@ -49,37 +78,74 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
         className="hidden object-cover dark:block"
       />
 
-      {/* Subtle Falling Rain Overlay across Window Area */}
+      {/* Latte Outdoor Window Rain Layer (masked strictly to visible window glass) */}
       <svg
-        viewBox="0 0 420 260"
+        viewBox="0 0 1920 1080"
+        preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-[50%] h-[68%] w-[50%] opacity-55 dark:opacity-70"
+        className="pointer-events-none absolute inset-0 h-full w-full opacity-45 dark:hidden"
       >
-        {RAIN_STREAKS.map((drop, i) => (
-          <line
-            key={i}
-            x1={drop.x}
-            y1={drop.y}
-            x2={drop.x - 10}
-            y2={drop.y + 26}
-            stroke="var(--ctp-sky)"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            className="animate-rain-drop"
-            style={
-              {
-                "--rain-dur": drop.dur,
-                "--rain-delay": drop.delay,
-              } as React.CSSProperties
-            }
-          />
-        ))}
-        <polygon
-          points="40,0 92,0 190,260 138,260"
-          fill="var(--ctp-text)"
-          opacity="0.06"
-          className="animate-window-glint"
-        />
+        <defs>
+          <mask id="latte-window-mask">
+            <rect width="1920" height="1080" fill="black" />
+            <polygon
+              points="1052,0 1920,0 1920,712 1052,678"
+              fill="white"
+            />
+            {/* Window mullions */}
+            <rect x="1246" y="0" width="44" height="720" fill="black" />
+            <rect x="1536" y="0" width="32" height="720" fill="black" />
+            <rect x="1806" y="0" width="28" height="720" fill="black" />
+            {/* Foreground monitor, lamp, and developer */}
+            <polygon
+              points="1040,384 1252,400 1252,740 1040,740"
+              fill="black"
+            />
+            <polygon
+              points="1246,428 1435,428 1435,740 1246,740"
+              fill="black"
+            />
+            <polygon
+              points="1492,330 1920,330 1920,740 1492,740"
+              fill="black"
+            />
+          </mask>
+        </defs>
+        <g mask="url(#latte-window-mask)">
+          <RainStreaks />
+        </g>
+      </svg>
+
+      {/* Mocha Outdoor Window Rain Layer (masked strictly to visible window glass) */}
+      <svg
+        viewBox="0 0 1920 1080"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        className="pointer-events-none hidden h-full w-full opacity-60 dark:block"
+      >
+        <defs>
+          <mask id="mocha-window-mask">
+            <rect width="1920" height="1080" fill="black" />
+            <polygon
+              points="1080,0 1920,0 1920,715 1080,676"
+              fill="white"
+            />
+            {/* Window divider mullion */}
+            <rect x="1248" y="0" width="60" height="710" fill="black" />
+            {/* Foreground developer head, desk lamp, and monitor */}
+            <polygon
+              points="1040,250 1205,250 1372,330 1372,710 1040,710"
+              fill="black"
+            />
+            <polygon
+              points="1356,374 1816,364 1816,740 1356,740"
+              fill="black"
+            />
+          </mask>
+        </defs>
+        <g mask="url(#mocha-window-mask)">
+          <RainStreaks />
+        </g>
       </svg>
 
       {/* Subtle Coffee Steam Overlay aligned to each theme's mug */}

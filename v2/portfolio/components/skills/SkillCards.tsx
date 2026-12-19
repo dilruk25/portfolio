@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
-  Code2,
+  BrainCircuit,
   Database,
   Layers,
   Radio,
@@ -22,7 +22,7 @@ const CATEGORY_ICON: Record<SkillCategoryId, typeof Server> = {
   messaging: Radio,
   frontend: Layers,
   devops: Wrench,
-  languages: Code2,
+  "ai-ml": BrainCircuit,
 };
 
 interface SkillCardsProps {

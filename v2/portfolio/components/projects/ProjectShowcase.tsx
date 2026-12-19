@@ -29,7 +29,7 @@ export default function ProjectShowcase() {
     "All"
   );
   const [expandedId, setExpandedId] = React.useState<string | null>(
-    "portfolio"
+    "occacia"
   );
 
   const visibleProjects = React.useMemo(
