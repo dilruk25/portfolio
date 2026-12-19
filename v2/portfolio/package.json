@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "npx tsc tests/portfolio.test.ts --outDir /tmp/portfolio-tests --module commonjs --moduleResolution node --esModuleInterop --jsx react-jsx --target es2022 --skipLibCheck && node --test /tmp/portfolio-tests/tests/portfolio.test.js"
   },
   "dependencies": {
