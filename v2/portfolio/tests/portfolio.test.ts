@@ -90,7 +90,15 @@ test("portfolio data includes verified projects, Mahinda College, valid graph li
     }
   }
 
-  const serialized = JSON.stringify({ EXPERIENCE, EDUCATION, PROJECTS });
+  const serialized = JSON.stringify({
+    IDENTITY,
+    SKILL_CATEGORIES,
+    SKILLS,
+    EXPERIENCE,
+    EDUCATION,
+    PROJECTS,
+  });
   assert.doesNotMatch(serialized, /pending verification|verification pending/i);
+  assert.doesNotMatch(serialized, /\u2014/);
   assert.equal(CONTACT_LINKS.length, 5);
 });

@@ -134,7 +134,7 @@ export function executeTerminalCommand(rawInput: string): TerminalResult {
         kind: "output",
         command: cmd,
         lines: EXPERIENCE.flatMap((exp) => [
-          { text: `${exp.company} — ${exp.title}`, tone: "accent" as const },
+          { text: `${exp.company}: ${exp.title}`, tone: "accent" as const },
           ...(exp.period
             ? [{ text: exp.period, tone: "muted" as const }]
             : []),
@@ -146,7 +146,7 @@ export function executeTerminalCommand(rawInput: string): TerminalResult {
         kind: "output",
         command: cmd,
         lines: EDUCATION.flatMap((edu) => [
-          { text: `${edu.institution} — ${edu.programme}`, tone: "accent" as const },
+          { text: `${edu.institution}: ${edu.programme}`, tone: "accent" as const },
           ...(edu.affiliation
             ? [{ text: `  ${edu.affiliation}`, tone: "muted" as const }]
             : []),
@@ -159,7 +159,7 @@ export function executeTerminalCommand(rawInput: string): TerminalResult {
         lines: [
           { text: "Public & Academic Projects:", tone: "accent" },
           ...PROJECTS.map((project) => ({
-            text: `  • ${project.name} [${project.scope}] — ${project.purpose}`,
+            text: `  • ${project.name} [${project.scope}] - ${project.purpose}`,
             href: project.githubUrl,
           })),
         ],

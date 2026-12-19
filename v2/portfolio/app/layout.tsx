@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dilruk Jayasinghe — Software Engineer",
+  title: "Dilruk Jayasinghe | Software Engineer",
   description:
     "A developer's workspace during a rainy night. Backend-focused software engineer exploring distributed systems, clean architecture, and creative web craft.",
 };

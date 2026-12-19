@@ -79,7 +79,7 @@ export const IDENTITY = {
     "Focused on backend architecture, reliable APIs, and thoughtful web craft.",
   music: {
     genres: ["EDM", "Dance", "Trance", "Pop"],
-    note: "Electronic rhythms and melodic energy keep long coding sessions focused—balanced like music and logic.",
+    note: "Electronic rhythms and melodic energy keep long coding sessions focused, balanced like music and logic.",
   },
   secretMessage: [
     "// Hidden workspace note",
@@ -95,7 +95,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     shortLabel: "Backend",
     accentVar: "var(--ctp-mauve)",
     description:
-      "Service design in Java and Spring Boot, focused on clean API boundaries, modular services, and domain modeling.",
+      "Writing Java and Spring Boot services with clear API contracts, clean domain models, and modular boundaries.",
     progressionPath: [
       "Java",
       "REST APIs",
@@ -110,7 +110,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     shortLabel: "Databases",
     accentVar: "var(--ctp-teal)",
     description:
-      "Relational modeling with MySQL and MariaDB paired with Redis caching for fast state and query paths.",
+      "Storing structured data in MySQL and MariaDB, and pairing it with Redis when reads need to stay fast.",
     progressionPath: ["MySQL", "MariaDB", "Redis"],
   },
   {
@@ -119,7 +119,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     shortLabel: "Messaging",
     accentVar: "var(--ctp-peach)",
     description:
-      "Asynchronous service communication and decoupled workflows with Apache Kafka and RabbitMQ.",
+      "Moving background work and cross-service updates onto asynchronous queues and event streams with RabbitMQ and Apache Kafka.",
     progressionPath: [
       "RabbitMQ",
       "Apache Kafka",
@@ -132,7 +132,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     shortLabel: "Frontend",
     accentVar: "var(--ctp-blue)",
     description:
-      "Responsive, accessible interfaces built with HTML, CSS, Tailwind CSS, JavaScript, TypeScript, and React.",
+      "Building clean, responsive interfaces with HTML, CSS, Tailwind CSS, JavaScript, TypeScript, and React.",
     progressionPath: [
       "HTML",
       "CSS",
@@ -148,7 +148,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     shortLabel: "DevOps & Tools",
     accentVar: "var(--ctp-green)",
     description:
-      "Daily workflow across Git, Linux, Docker, GitLab CI/CD, Maven, Postman, and DataGrip.",
+      "The tools I rely on every day: Git, Linux, Docker, GitLab CI/CD, Maven, Postman, and DataGrip.",
     progressionPath: [
       "Git",
       "Linux",
@@ -165,7 +165,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     shortLabel: "AI & ML",
     accentVar: "var(--ctp-yellow)",
     description:
-      "Exploring reinforcement learning in Python and Jupyter Notebook—alongside using Python for FastAPI backend services.",
+      "Exploring reinforcement learning in Python and Jupyter Notebook, alongside using Python for FastAPI backend services.",
     progressionPath: ["Python", "Jupyter Notebook", "Reinforcement Learning"],
   },
 ];
@@ -178,8 +178,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "backend",
     tier: 0,
     summary:
-      "Primary backend programming language used across OOP systems, CLI concurrency simulations, and Spring Boot services.",
-    focus: "Core backend language powering Spring Boot APIs and OOP applications.",
+      "My main backend language, from university OOP projects and concurrency exercises to Spring Boot services.",
+    focus: "Everyday backend language behind my Spring Boot APIs and OOP builds.",
     evidenceKind: "documented",
     relatedIds: ["spring-boot", "rest-apis", "maven", "ddd"],
     linkedProjects: ["ticketcorner", "plane-booking"],
@@ -191,8 +191,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "backend",
     tier: 1,
     summary:
-      "Resource-oriented HTTP service design with clear request validation and response contracts.",
-    focus: "Interface boundary connecting backend services and client applications.",
+      "Designing clean HTTP endpoints, validation rules, and predictable JSON responses.",
+    focus: "How backend services talk to web and mobile clients cleanly.",
     evidenceKind: "documented",
     relatedIds: ["java", "spring-boot", "postman", "microservices"],
     linkedProjects: ["occacia", "ticketcorner"],
@@ -204,8 +204,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "backend",
     tier: 2,
     summary:
-      "Core framework for building production Java backend services, dependency injection, and web layers.",
-    focus: "Primary application framework for backend engineering work.",
+      "My go-to Java framework for building REST APIs, wiring dependencies, and shipping backend services.",
+    focus: "Core framework in my professional and backend project work.",
     evidenceKind: "documented",
     relatedIds: [
       "java",
@@ -225,8 +225,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "backend",
     tier: 3,
     summary:
-      "Structuring backend services around clear domain models, boundaries, and business invariants.",
-    focus: "Architectural discipline guiding service decomposition.",
+      "Organizing backend code around domain rules and boundaries instead of just mirroring database tables.",
+    focus: "Helps keep growing services clear and separated by business responsibility.",
     evidenceKind: "inferred",
     relatedIds: ["spring-boot", "microservices", "event-driven"],
     linkedProjects: [],
@@ -238,8 +238,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "backend",
     tier: 4,
     summary:
-      "Designing independently deployable backend capabilities connected over APIs and asynchronous events.",
-    focus: "Scalable service architecture paired with Spring Boot and containers.",
+      "Splitting larger systems into focused services that deploy independently and communicate over APIs or events.",
+    focus: "Scalable service design paired with Spring Boot and Docker.",
     evidenceKind: "documented",
     relatedIds: [
       "spring-boot",
@@ -261,8 +261,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "databases",
     tier: 1,
     summary:
-      "Relational schema modeling, indexing, and transactional SQL persistence.",
-    focus: "Relational persistence used alongside Spring Boot and JPA.",
+      "Designing relational tables, indexes, and SQL queries for transactional backend data.",
+    focus: "Relational database I pair with Spring Boot and JPA.",
     evidenceKind: "documented",
     relatedIds: ["spring-boot", "mariadb", "datagrip"],
     linkedProjects: ["ticketcorner"],
@@ -274,8 +274,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "databases",
     tier: 2,
     summary:
-      "MySQL-compatible relational engine for structured application persistence.",
-    focus: "Relational persistence alongside MySQL and DataGrip tooling.",
+      "Open-source MySQL-compatible database used for structured relational storage.",
+    focus: "Works alongside MySQL and DataGrip in relational backend setups.",
     evidenceKind: "inferred",
     relatedIds: ["mysql", "datagrip", "docker"],
     linkedProjects: [],
@@ -287,8 +287,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "databases",
     tier: 3,
     summary:
-      "In-memory key-value store for caching hot lookups and transient coordination state.",
-    focus: "Low-latency caching and token/session backing in containerized stacks.",
+      "Fast in-memory store for caching frequent lookups and holding short-lived state.",
+    focus: "Takes read pressure off the primary database in containerized stacks.",
     evidenceKind: "documented",
     relatedIds: ["spring-boot", "microservices", "mysql"],
     linkedProjects: ["occacia"],
@@ -302,8 +302,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "messaging",
     tier: 2,
     summary:
-      "Message broker for reliable work queues, routing exchanges, and asynchronous background tasks.",
-    focus: "Decoupling background workflows from synchronous request paths.",
+      "Message broker for background queues, routing exchanges, and reliable async jobs.",
+    focus: "Keeps heavy tasks off the main request-response path.",
     evidenceKind: "inferred",
     relatedIds: ["microservices", "event-driven", "kafka"],
     linkedProjects: [],
@@ -315,8 +315,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "messaging",
     tier: 3,
     summary:
-      "Distributed event streaming platform for high-throughput topic pipelines.",
-    focus: "Streaming domain events across decoupled backend services.",
+      "Distributed event log for streaming high-volume updates across services.",
+    focus: "Passes domain events reliably between decoupled services.",
     evidenceKind: "inferred",
     relatedIds: ["microservices", "rabbitmq", "event-driven"],
     linkedProjects: [],
@@ -328,8 +328,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "messaging",
     tier: 4,
     summary:
-      "System design pattern where services publish and react to domain events asynchronously.",
-    focus: "Connecting DDD boundaries with Kafka and RabbitMQ messaging.",
+      "Letting services publish and react to events asynchronously instead of chaining synchronous calls.",
+    focus: "Ties DDD service boundaries together with Kafka and RabbitMQ.",
     evidenceKind: "inferred",
     relatedIds: ["kafka", "rabbitmq", "microservices", "ddd"],
     linkedProjects: [],
@@ -343,8 +343,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "frontend",
     tier: 0,
     summary:
-      "Semantic document structure and accessible landmarks across web projects.",
-    focus: "Foundation of accessible browser interfaces.",
+      "Clean, semantic markup and accessible document structure across web projects.",
+    focus: "Where every web interface starts.",
     evidenceKind: "documented",
     relatedIds: ["css", "javascript", "react"],
     linkedProjects: [
@@ -361,8 +361,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "frontend",
     tier: 1,
     summary:
-      "Custom properties, responsive layout systems, and lightweight keyframe motion.",
-    focus: "Theme tokenization and responsive styling.",
+      "Layouts, custom CSS variables, and lightweight animations without heavy libraries.",
+    focus: "Drives theme tokens and responsive styling.",
     evidenceKind: "documented",
     relatedIds: ["html", "tailwind", "javascript"],
     linkedProjects: ["portfolio", "life-below-water", "flame-jumper"],
@@ -374,8 +374,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "frontend",
     tier: 2,
     summary:
-      "Browser scripting for interactive DOM behavior, web modules, and 2D game mechanics.",
-    focus: "Interactive client logic and foundation for TypeScript.",
+      "Client-side scripting for interactive pages, university web modules, and 2D browser games.",
+    focus: "Interactive browser logic and the stepping stone to TypeScript.",
     evidenceKind: "documented",
     relatedIds: ["html", "css", "typescript", "react"],
     linkedProjects: ["life-below-water", "flame-jumper", "expense-tracker"],
@@ -387,8 +387,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "frontend",
     tier: 3,
     summary:
-      "Static typing for React and Angular components, data models, and safe client state.",
-    focus: "Type-safe full-stack UI development.",
+      "Static types for React and Angular components, API payloads, and UI state.",
+    focus: "Catches contract mismatches early across frontend projects.",
     evidenceKind: "documented",
     relatedIds: ["javascript", "react", "tailwind"],
     linkedProjects: ["booktrail", "occacia", "ticketcorner", "portfolio"],
@@ -400,8 +400,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "frontend",
     tier: 3,
     summary:
-      "Utility-first styling paired with CSS variables for consistent UI theming.",
-    focus: "Rapid, maintainable UI composition across React and Next.js apps.",
+      "Fast utility styling paired with CSS variables for consistent light and dark themes.",
+    focus: "How I style React and Next.js interfaces quickly without messy stylesheets.",
     evidenceKind: "documented",
     relatedIds: ["css", "typescript", "react"],
     linkedProjects: ["booktrail", "occacia", "portfolio"],
@@ -413,8 +413,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "frontend",
     tier: 4,
     summary:
-      "Component-based UI architecture across Vite and Next.js App Router applications.",
-    focus: "Interactive frontend layer for full-stack exploration.",
+      "Building interactive component UIs in Vite and Next.js App Router.",
+    focus: "Main frontend library I reach for on full-stack projects.",
     evidenceKind: "documented",
     relatedIds: ["typescript", "tailwind", "javascript"],
     linkedProjects: ["booktrail", "occacia", "portfolio"],
@@ -428,8 +428,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "devops",
     tier: 0,
     summary:
-      "Version control for branching, clean history, and collaborative repositories.",
-    focus: "Source control across personal, academic, and team codebases.",
+      "Branching, clean commits, and collaboration across personal and group repos.",
+    focus: "Everyday version control across all my projects.",
     evidenceKind: "documented",
     relatedIds: ["gitlab-ci", "linux"],
     linkedProjects: [
@@ -448,8 +448,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "devops",
     tier: 1,
     summary:
-      "Command-line environment, shell tooling, and container host workflows.",
-    focus: "Development and server runtime environment.",
+      "Comfortable in the terminal for local tooling, logs, and container environments.",
+    focus: "Everyday dev environment and production container target.",
     evidenceKind: "inferred",
     relatedIds: ["git", "docker", "gitlab-ci"],
     linkedProjects: ["occacia"],
@@ -461,8 +461,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "devops",
     tier: 1,
     summary:
-      "Build lifecycle, dependency management, and test execution for Java projects.",
-    focus: "Standardizing builds and dependencies in Java and Spring Boot services.",
+      "Dependency management, builds, and test runs for Java and Spring Boot projects.",
+    focus: "Keeps Java multi-module builds predictable.",
     evidenceKind: "documented",
     relatedIds: ["java", "spring-boot", "gitlab-ci"],
     linkedProjects: ["ticketcorner"],
@@ -474,8 +474,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "devops",
     tier: 2,
     summary:
-      "API collections and payload verification during backend service development.",
-    focus: "Endpoint testing and contract debugging.",
+      "Testing API endpoints, inspecting payloads, and debugging auth headers.",
+    focus: "Quick sanity checks while building backend routes.",
     evidenceKind: "inferred",
     relatedIds: ["rest-apis", "spring-boot"],
     linkedProjects: [],
@@ -487,8 +487,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "devops",
     tier: 2,
     summary:
-      "Database IDE for schema inspection and SQL query diagnostics.",
-    focus: "Inspecting relational tables and query performance.",
+      "Browsing schemas, writing queries, and checking live database state.",
+    focus: "My main SQL client when working with MySQL and MariaDB.",
     evidenceKind: "inferred",
     relatedIds: ["mysql", "mariadb"],
     linkedProjects: [],
@@ -500,8 +500,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "devops",
     tier: 3,
     summary:
-      "Containerizing services, databases, and reverse proxies for reproducible deployments.",
-    focus: "Multi-container application orchestration via Docker Compose.",
+      "Packing apps, databases, and caches into containers that run the same anywhere.",
+    focus: "Used Docker Compose to wire Postgres, Redis, backend, frontend, and Nginx together.",
     evidenceKind: "documented",
     relatedIds: ["linux", "microservices", "gitlab-ci", "mariadb"],
     linkedProjects: ["occacia"],
@@ -513,8 +513,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "devops",
     tier: 4,
     summary:
-      "Automated build, test, and delivery pipelines on repository changes.",
-    focus: "Continuous integration workflows for backend services.",
+      "Automated test, build, and deployment pipelines on every push.",
+    focus: "Keeps builds verified before changes land.",
     evidenceKind: "inferred",
     relatedIds: ["git", "docker", "maven", "linux"],
     linkedProjects: [],
@@ -528,8 +528,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "ai-ml",
     tier: 0,
     summary:
-      "Used across both FastAPI backend engineering and Applied AI reinforcement learning experimentation.",
-    focus: "Shared foundation bridging Occacia backend services and ML notebooks.",
+      "Used for both FastAPI backend APIs and Applied AI reinforcement learning coursework.",
+    focus: "Bridges my Occacia backend work and my ML notebooks.",
     evidenceKind: "documented",
     relatedIds: [
       "jupyter",
@@ -551,8 +551,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "ai-ml",
     tier: 1,
     summary:
-      "Interactive notebook environment for Applied AI research, model iteration, and simulation experiments.",
-    focus: "Prototyping adaptive traffic signal control models and comparative evaluations.",
+      "Interactive notebook environment for Applied AI research, notes, and model experiments.",
+    focus: "Where I prototype and test adaptive traffic signal control ideas.",
     evidenceKind: "documented",
     relatedIds: ["python", "reinforcement-learning"],
     linkedProjects: ["adaptive-traffic-signal"],
@@ -564,8 +564,8 @@ export const SKILLS: SkillNodeData[] = [
     categoryId: "ai-ml",
     tier: 2,
     summary:
-      "Reward-based learning explored to transition fixed-time traffic controllers toward adaptive signal control.",
-    focus: "Applied AI coursework studying single-intersection congestion reduction.",
+      "Exploring reward-based learning to replace static traffic light timers with adaptive control.",
+    focus: "Focus of my current Applied AI coursework on intersection congestion.",
     evidenceKind: "documented",
     relatedIds: ["python", "jupyter"],
     linkedProjects: ["adaptive-traffic-signal"],
@@ -580,10 +580,10 @@ export const EXPERIENCE: ExperienceItem[] = [
     title: "Software Engineering Intern / Backend Software Engineering",
     period: "2+ years professional experience",
     summary:
-      "Contributing to backend software engineering with a focus on Java and Spring Boot services.",
+      "Working on backend services in Java and Spring Boot.",
     responsibilities: [
-      "Building and maintaining backend services with Java and Spring Boot.",
-      "Collaborating on API design, service reliability, and scalable backend architecture.",
+      "Building and maintaining Java and Spring Boot backend services.",
+      "Working on API design, reliability, and day-to-day backend engineering tasks.",
     ],
     technologies: ["Java", "Spring Boot", "REST APIs", "Microservices"],
   },
@@ -596,15 +596,15 @@ export const EDUCATION: EducationItem[] = [
     affiliation: "In affiliation with University of Westminster",
     programme: "Software Engineering Undergraduate",
     description:
-      "Undergraduate studies in Software Engineering covering object-oriented programming, client-side engineering, web development, and software development group projects.",
+      "Studying Software Engineering with coursework across OOP, web development, client-side engineering, and group software projects.",
     highlights: [
-      "Occacia — University Software Development Group Project (SDGP)",
-      "TicketCorner — University Object-Oriented Programming module system",
-      "BookTrail — Advanced Client-Side Development web app",
-      "Adaptive Traffic Signal Control — Reinforcement learning Applied AI coursework",
-      "Plane Booking System — Java OOP seat and ticket management project",
-      "Life Below Water — University Web Development module group project",
-      "PyProgressTracker — Python student progression tracker",
+      "Occacia: University Software Development Group Project (SDGP)",
+      "TicketCorner: University Object-Oriented Programming module system",
+      "BookTrail: Advanced Client-Side Development web app",
+      "Adaptive Traffic Signal Control: Reinforcement learning Applied AI coursework",
+      "Plane Booking System: Java OOP seat and ticket management project",
+      "Life Below Water: University Web Development module group project",
+      "PyProgressTracker: Python student progression tracker",
     ],
   },
   {
@@ -613,7 +613,7 @@ export const EDUCATION: EducationItem[] = [
     affiliation: "Galle, Sri Lanka",
     programme: "Primary & Secondary Education",
     description:
-      "Completed school education at Mahinda College in Galle prior to starting undergraduate Software Engineering studies.",
+      "Completed primary and secondary schooling in Galle before starting my Software Engineering degree.",
   },
 ];
 
@@ -622,9 +622,9 @@ export const PROJECTS: ProjectItem[] = [
     id: "occacia",
     name: "Occacia",
     scope: "Academic",
-    purpose: "University SDGP — AI-Powered Occasion Planning Marketplace",
+    purpose: "University SDGP: AI-Powered Occasion Planning Marketplace",
     description:
-      "Software Development Group Project (Group Y3-12) marketplace where I engineered the backend services without AI tools.",
+      "Built the backend without AI tools for our Y3-12 group marketplace project.",
     technologies: [
       "Python",
       "FastAPI",
@@ -637,8 +637,8 @@ export const PROJECTS: ProjectItem[] = [
       "TypeScript",
     ],
     highlights: [
-      "Backend built without AI tools using FastAPI, SQLAlchemy, Alembic migrations, and PostgreSQL.",
-      "Docker Compose stack with Redis caching, PyJWT/Argon2 auth, Google Calendar OAuth, and Nginx.",
+      "Wrote the backend without AI tools using FastAPI, SQLAlchemy, Alembic migrations, and PostgreSQL.",
+      "Wired up Docker Compose with Redis caching, PyJWT/Argon2 auth, Google Calendar OAuth, and Nginx.",
     ],
     githubUrl: "https://github.com/dilruk25/occacia-monorepo",
   },
@@ -648,7 +648,7 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Academic",
     purpose: "University OOP module & multi-platform booking system",
     description:
-      "A movie ticket booking system originally built for the university Object-Oriented Programming module without agentic tools, spanning a concurrent Java CLI simulation and expanded Spring Boot, Angular, and Kotlin clients.",
+      "A movie ticket booking system first built for the university Object-Oriented Programming module without agentic tools, starting as a concurrent Java CLI simulation and expanded with Spring Boot, Angular, and Kotlin clients.",
     technologies: [
       "Java",
       "Spring Boot",
@@ -660,7 +660,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     highlights: [
       "cli-java: Multi-threaded producer-consumer TicketPool simulation written without agentic tools.",
-      "backend-springboot: Spring Boot REST API with JPA/Hibernate, validation, and MySQL/H2 persistence.",
+      "backend-springboot: Spring Boot REST API with JPA/Hibernate, validation, and MySQL/H2 storage.",
       "frontend-angular & app-kotlin: Angular TypeScript web app and Jetpack Compose Android client.",
     ],
   },
@@ -670,10 +670,10 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Academic",
     purpose: "Library Book Lending Management Application (5COSC026W)",
     description:
-      "Modern client-side web application developed for the Advanced Client-Side Development module at the University of Westminster.",
+      "Client-side web app built for the Advanced Client-Side Development module at the University of Westminster.",
     technologies: ["React", "TypeScript", "Tailwind CSS", "Vite"],
     highlights: [
-      "Component-driven library lending interface built with React 19, TypeScript, Tailwind CSS v4, and Vite.",
+      "Built a library book lending interface with React 19, TypeScript, Tailwind CSS v4, and Vite.",
     ],
     githubUrl: "https://github.com/dilruk25/book-trail",
   },
@@ -683,10 +683,10 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Personal",
     purpose: "Neighbourly assistance mobile hub (built in 1 day)",
     description:
-      "Cross-platform mobile application written in Flutter—built in a single day self-paced without prior Flutter knowledge or agentic tools.",
+      "Cross-platform Flutter app built in a single day, self-taught without prior Flutter experience or agentic tools.",
     technologies: ["Flutter", "Dart", "Material Design"],
     highlights: [
-      "Self-taught and shipped in 1 day without agentic tools.",
+      "Learned the basics and shipped the app in one day without agentic tools.",
     ],
     githubUrl: "https://github.com/dilruk25/community-care",
   },
@@ -696,10 +696,10 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Academic",
     purpose: "Java OOP flight seat & ticket management system",
     description:
-      "Object-oriented console seat reservation and ticket management system built in Java without AI tools.",
+      "Console seat reservation and ticket management system built in Java without AI tools.",
     technologies: ["Java"],
     highlights: [
-      "Structured around PlaneManagement, Person, and Ticket domain classes without AI tools.",
+      "Modeled around PlaneManagement, Person, and Ticket classes without AI tools.",
     ],
     githubUrl: "https://github.com/dilruk25/plane-booking-system",
   },
@@ -709,10 +709,10 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Academic",
     purpose: "University Web Development module group project",
     description:
-      "Collaborative web development group project built for the university Web Development module without AI tools.",
+      "Group web project built for the university Web Development module without AI tools.",
     technologies: ["HTML", "CSS", "JavaScript"],
     highlights: [
-      "Built collaboratively for the university Web Development module without AI tools.",
+      "Built together with my university group for the Web Development module without AI tools.",
     ],
   },
   {
@@ -721,10 +721,10 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Academic",
     purpose: "Applied AI reinforcement learning coursework (in progress)",
     description:
-      "Ongoing Jupyter Notebook research and implementation project exploring reinforcement learning to upgrade fixed-time single-intersection traffic controllers.",
+      "Ongoing Jupyter Notebook project using reinforcement learning to upgrade fixed-time single-intersection traffic lights.",
     technologies: ["Python", "Jupyter Notebook", "Reinforcement Learning"],
     highlights: [
-      "Investigating reward-based adaptive signal timing to reduce intersection congestion.",
+      "Exploring reward-based adaptive signal timing to cut down intersection congestion.",
     ],
   },
   {
@@ -733,7 +733,7 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Personal",
     purpose: "Interactive rainy-night workspace portfolio",
     description:
-      "Built with Next.js App Router, TypeScript, Tailwind CSS, Motion, and Catppuccin Mocha/Latte themes.",
+      "My personal site built with Next.js App Router, TypeScript, Tailwind CSS, Motion, and Catppuccin Mocha/Latte themes.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -742,8 +742,8 @@ export const PROJECTS: ProjectItem[] = [
       "Motion",
     ],
     highlights: [
-      "Interactive monitor opening a safe allowlisted simulated terminal.",
-      "Connected skill progression explorer and dual Mocha/Latte themes.",
+      "Click the monitor in the hero to open a simulated command terminal.",
+      "Interactive skill tree and dual Catppuccin Mocha/Latte themes.",
     ],
     githubUrl: "https://github.com/dilruk25/portfolio",
   },
@@ -753,9 +753,9 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Academic",
     purpose: "2D browser game",
     description:
-      "A 2D interactive game built in JavaScript, HTML, and CSS.",
+      "A 2D browser game built with JavaScript, HTML, and CSS.",
     technologies: ["JavaScript", "HTML", "CSS"],
-    highlights: ["Browser-based 2D gameplay implemented in vanilla JavaScript."],
+    highlights: ["Runs right in the browser using plain JavaScript."],
     githubUrl: "https://github.com/dilruk25/Flame-Jumper-Red-Cap-Rescue",
   },
   {
@@ -764,9 +764,9 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Academic",
     purpose: "Graphical student progression tracker",
     description:
-      "Python program built to compute and display student academic progression graphically.",
+      "Python script that calculates and plots student module progression outcomes.",
     technologies: ["Python", "Git"],
-    highlights: ["Graphical output for tracking student module progression."],
+    highlights: ["Plots student progression results graphically."],
     githubUrl: "https://github.com/dilruk25/PyProgressTracker",
   },
   {
@@ -775,9 +775,9 @@ export const PROJECTS: ProjectItem[] = [
     scope: "Personal",
     purpose: "Web-based personal expense utility",
     description:
-      "Browser-first repository for recording and organizing personal expenses.",
+      "Lightweight browser tool for logging and keeping track of daily expenses.",
     technologies: ["HTML", "CSS", "JavaScript"],
-    highlights: ["Zero-backend static web utility."],
+    highlights: ["Runs purely as static HTML, CSS, and JavaScript."],
     githubUrl: "https://github.com/dilruk25/expense-tracker",
   },
 ];

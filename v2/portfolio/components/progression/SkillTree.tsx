@@ -58,7 +58,7 @@ export default function SkillTree({
           </h2>
           <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
             Select any node to trace how backend services, databases, messaging
-            brokers, frontend tools, and DevOps workflows connect—separating
+            brokers, frontend tools, and DevOps workflows connect, separating
             documented evidence (<span className="font-mono text-ctp-teal">doc</span>)
             from illustrative progression paths (
             <span className="font-mono text-ctp-subtext0">path</span>).
