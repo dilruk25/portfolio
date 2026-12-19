@@ -285,6 +285,73 @@ test.describe("Portfolio UI integration", () => {
     );
   });
 
+  test("maintains zero overflow, zero top gap, and clear monitor across all 7 resolutions", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Run 7-resolution matrix once under desktop project");
+
+    const viewports = [
+      { width: 320, height: 568 },
+      { width: 375, height: 667 },
+      { width: 425, height: 812 },
+      { width: 768, height: 1024 },
+      { width: 1024, height: 768 },
+      { width: 1440, height: 900 },
+      { width: 2560, height: 1440 },
+    ];
+
+    await page.goto("/");
+    await page.getByRole("button", { name: "Use Latte theme" }).click();
+
+    for (const vp of viewports) {
+      await page.setViewportSize(vp);
+      const metrics = await page.evaluate(() => {
+        const header = document.querySelector("header")?.getBoundingClientRect();
+        const img = document
+          .querySelector("#workspace img")
+          ?.getBoundingClientRect();
+        const heroText = document
+          .querySelector("#workspace h1")
+          ?.parentElement?.parentElement?.getBoundingClientRect();
+        const monitor = document
+          .querySelector(
+            '#workspace button[aria-label="Open interactive workspace terminal"]'
+          )
+          ?.getBoundingClientRect();
+        const scrollCue = document
+          .querySelector('#workspace > div:last-child a[href="#progression"]')
+          ?.getBoundingClientRect();
+
+        return {
+          scrollWidth: document.documentElement.scrollWidth,
+          innerWidth: window.innerWidth,
+          topGap:
+            header && img ? Math.round(img.top - header.bottom) : 999,
+          scrollCueBottom: scrollCue ? Math.round(scrollCue.bottom) : 9999,
+          heroTextRight: heroText ? Math.round(heroText.right) : 0,
+          monitorLeft: monitor ? Math.round(monitor.left) : 0,
+        };
+      });
+
+      expect(metrics.scrollWidth, `${vp.width}px overflow`).toBeLessThanOrEqual(
+        metrics.innerWidth
+      );
+      expect(metrics.topGap, `${vp.width}px top gap`).toBeLessThanOrEqual(2);
+      expect(
+        metrics.scrollCueBottom,
+        `${vp.width}px scroll cue below fold`
+      ).toBeLessThanOrEqual(vp.height);
+
+      if (vp.width >= 1024) {
+        expect(
+          metrics.heroTextRight,
+          `${vp.width}px hero text overlaps Latte monitor`
+        ).toBeLessThan(metrics.monitorLeft);
+      }
+    }
+  });
+
   test("redirects /projects route to /#projects", async ({ page }) => {
     await page.goto("/projects");
     await page.waitForURL(/#projects$/);

@@ -22,19 +22,19 @@ export default function RainyWorkspace({
       <div className="relative mx-auto w-full max-w-[calc((100svh-3.5rem)*16/9)]">
         <WorkspaceScene onOpenTerminal={onOpenTerminal} />
 
-        {/* Desktop overlay placed in the calm left negative space */}
-        <div className="mx-auto max-w-6xl px-3.5 pt-6 sm:px-6 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:items-center lg:px-8 lg:pt-0">
+        {/* Desktop overlay anchored in the calm left third of the workspace stage */}
+        <div className="mx-auto max-w-2xl px-3.5 pt-6 sm:px-6 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:max-w-none lg:items-center lg:px-10 lg:pt-0 xl:px-16 2xl:px-24">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="flex min-w-0 max-w-md flex-col items-start gap-3.5 sm:gap-4 lg:pointer-events-auto lg:max-w-[36%] xl:max-w-md"
+            className="flex min-w-0 max-w-xl flex-col items-start gap-3.5 sm:gap-4 lg:pointer-events-auto lg:max-w-[35%] 2xl:max-w-xl"
           >
             <div className="space-y-2 sm:space-y-2.5">
-              <h1 className="text-2xl font-bold tracking-tight text-ctp-text sm:text-4xl lg:text-[2.25rem] xl:text-5xl">
+              <h1 className="text-2xl font-bold tracking-tight text-ctp-text sm:text-4xl lg:text-[2.25rem] xl:text-5xl 2xl:text-6xl">
                 {IDENTITY.name}
               </h1>
-              <p className="font-mono text-xs font-medium text-ctp-teal sm:text-base">
+              <p className="font-mono text-xs font-medium text-ctp-teal sm:text-base 2xl:text-lg">
                 <span className="block">
                   Software Engineer | Backend-focused
                 </span>
@@ -42,7 +42,7 @@ export default function RainyWorkspace({
               </p>
             </div>
 
-            <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
+            <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base 2xl:text-lg">
               {IDENTITY.intro}
             </p>
 

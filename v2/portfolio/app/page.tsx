@@ -13,12 +13,12 @@ import ProjectShowcase from "@/components/projects/ProjectShowcase";
 import ContactSection from "@/components/contact/ContactSection";
 
 const MARGIN_RAIN = [
-  { left: "3%", dur: "11s", delay: "0s", height: "42px" },
-  { left: "7.5%", dur: "14s", delay: "-4s", height: "34px" },
-  { left: "11%", dur: "12.5s", delay: "-8s", height: "48px" },
-  { left: "89%", dur: "13s", delay: "-2s", height: "40px" },
-  { left: "93%", dur: "10.5s", delay: "-6s", height: "36px" },
-  { left: "96.5%", dur: "15s", delay: "-9s", height: "46px" },
+  { left: "2%", dur: "11s", delay: "0s", height: "42px" },
+  { left: "4.5%", dur: "14s", delay: "-4s", height: "34px" },
+  { left: "7%", dur: "12.5s", delay: "-8s", height: "48px" },
+  { left: "93%", dur: "13s", delay: "-2s", height: "40px" },
+  { left: "95.5%", dur: "10.5s", delay: "-6s", height: "36px" },
+  { left: "98%", dur: "15s", delay: "-9s", height: "46px" },
 ];
 
 export default function HomePage() {
