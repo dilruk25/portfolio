@@ -33,7 +33,7 @@ export default function SkillCards({ onInspectCategory }: SkillCardsProps) {
   return (
     <section
       id="skills"
-      className="border-b border-border/70 bg-ctp-mantle/35 py-16 md:py-24"
+      className="border-t border-border/60 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">

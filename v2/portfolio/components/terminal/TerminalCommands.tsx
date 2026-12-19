@@ -41,11 +41,11 @@ const COMMAND_HELP: Record<AllowedCommand, string> = {
   help: "List supported terminal commands",
   whoami: "Introduce Dilruk Jayasinghe and engineering focus",
   skills: "Display technical skill categories",
-  experience: "Reveal professional engineering experience",
-  education: "Show academic background at IIT",
-  projects: "List featured projects with repository links",
+  experience: "Show professional software engineering experience",
+  education: "Show academic background (IIT & Mahinda College)",
+  projects: "List public projects with repository links",
   music: "Reveal electronic music influences",
-  secret: "Open a hidden rainy-night workspace note",
+  secret: "Open a hidden workspace note",
   clear: "Clear terminal history",
   exit: "Close monitor terminal and return to portfolio",
 };
@@ -135,7 +135,9 @@ export function executeTerminalCommand(rawInput: string): TerminalResult {
         command: cmd,
         lines: EXPERIENCE.flatMap((exp) => [
           { text: `${exp.company} — ${exp.title}`, tone: "accent" as const },
-          { text: `Period: ${exp.period}`, tone: "muted" as const },
+          ...(exp.period
+            ? [{ text: exp.period, tone: "muted" as const }]
+            : []),
           ...exp.responsibilities.map((item) => ({ text: `  • ${item}` })),
         ]),
       };
@@ -144,10 +146,10 @@ export function executeTerminalCommand(rawInput: string): TerminalResult {
         kind: "output",
         command: cmd,
         lines: EDUCATION.flatMap((edu) => [
-          { text: edu.institution, tone: "accent" as const },
-          ...(edu.affiliation ? [{ text: edu.affiliation, tone: "muted" as const }] : []),
-          { text: edu.programme },
-          { text: `Status: ${edu.period}`, tone: "muted" as const },
+          { text: `${edu.institution} — ${edu.programme}`, tone: "accent" as const },
+          ...(edu.affiliation
+            ? [{ text: `  ${edu.affiliation}`, tone: "muted" as const }]
+            : []),
         ]),
       };
     case "projects":
@@ -155,7 +157,7 @@ export function executeTerminalCommand(rawInput: string): TerminalResult {
         kind: "output",
         command: cmd,
         lines: [
-          { text: "Featured & Candidate Projects:", tone: "accent" },
+          { text: "Public & Academic Projects:", tone: "accent" },
           ...PROJECTS.map((project) => ({
             text: `  • ${project.name} [${project.scope}] — ${project.purpose}`,
             href: project.githubUrl,

@@ -1,19 +1,30 @@
 "use client";
 
-import { GitCommitHorizontal, Link2, Sparkles } from "lucide-react";
+import type { SkillCategoryId } from "@/lib/portfolio-data";
+import { cn } from "@/lib/utils";
+
+interface SkillTimelineProps {
+  skill: {
+    id: string;
+    name: string;
+    categoryId: SkillCategoryId;
+    summary: string;
+    focus: string;
+    evidenceKind: "documented" | "inferred";
+    relatedIds: string[];
+    linkedProjects: string[];
+    linkedExperience: string[];
+  };
+  onSelectSkill: (skillId: string) => void;
+}
+
+import { GitCommitHorizontal, Layers3, Link2 } from "lucide-react";
 import {
   EXPERIENCE,
   PROJECTS,
   SKILL_CATEGORIES,
   SKILLS,
-  type SkillNodeData,
 } from "@/lib/portfolio-data";
-import { cn } from "@/lib/utils";
-
-interface SkillTimelineProps {
-  skill: SkillNodeData;
-  onSelectSkill: (skillId: string) => void;
-}
 
 export default function SkillTimeline({
   skill,
@@ -30,17 +41,10 @@ export default function SkillTimeline({
     skill.linkedExperience.includes(exp.id)
   );
 
-  const milestones = [
-    { label: "First documented appearance", value: skill.timeline.firstAppearance },
-    { label: "Initial context", value: skill.timeline.context },
-    { label: "Subsequent applications", value: skill.timeline.subsequentUses },
-    { label: "Most recent evidence", value: skill.timeline.mostRecent },
-  ];
-
   return (
     <aside
-      aria-label="Selected skill evidence and progression"
-      className="flex flex-col gap-5 rounded-2xl border border-border bg-ctp-mantle/95 p-5 shadow-sm"
+      aria-label="Selected technology details"
+      className="flex flex-col gap-5 rounded-2xl border border-border bg-ctp-mantle/90 p-5 shadow-sm"
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/80 pb-4">
         <div>
@@ -59,43 +63,24 @@ export default function SkillTimeline({
               : "border-ctp-mauve/35 bg-ctp-mauve/10 text-ctp-mauve"
           )}
         >
-          <Sparkles className="size-3" aria-hidden="true" />
+          <Layers3 className="size-3" aria-hidden="true" />
           {skill.evidenceKind === "documented"
-            ? "Documented Evidence"
-            : "Inferred Progression"}
+            ? "Verified Stack"
+            : "Core Architecture"}
         </span>
       </div>
 
       <p className="text-sm leading-relaxed text-ctp-subtext1">{skill.summary}</p>
 
-      {/* Undated Milestone Progression */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <h4 className="font-mono text-xs font-semibold tracking-wider text-ctp-subtext0 uppercase">
-            Evidence Milestone Trail
-          </h4>
-          <span className="font-mono text-[11px] text-ctp-overlay1">
-            undated evidence view
-          </span>
-        </div>
-
-        <ol className="relative space-y-3 border-l border-ctp-surface1 pl-4">
-          {milestones.map((step) => (
-            <li key={step.label} className="relative">
-              <span
-                className="absolute -left-[21px] top-1.5 size-2.5 rounded-full border-2 border-ctp-mantle bg-ctp-teal"
-                aria-hidden="true"
-              />
-              <p className="font-mono text-[11px] text-ctp-teal">{step.label}</p>
-              <p className="text-xs leading-relaxed text-ctp-subtext1 sm:text-sm">
-                {step.value}
-              </p>
-            </li>
-          ))}
-        </ol>
+      <div className="rounded-xl border border-border/70 bg-ctp-base/75 p-3.5">
+        <p className="font-mono text-[11px] text-ctp-teal uppercase">
+          Engineering Role
+        </p>
+        <p className="mt-1 text-sm leading-relaxed text-ctp-subtext1">
+          {skill.focus}
+        </p>
       </div>
 
-      {/* Related Technologies */}
       {relatedSkills.length > 0 && (
         <div className="space-y-2 border-t border-border/70 pt-4">
           <h4 className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
@@ -117,12 +102,11 @@ export default function SkillTimeline({
         </div>
       )}
 
-      {/* Linked Experience / Projects */}
       {(linkedExperiences.length > 0 || linkedProjects.length > 0) && (
         <div className="space-y-2 border-t border-border/70 pt-4">
           <h4 className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
             <Link2 className="size-3.5" aria-hidden="true" />
-            Related Context
+            Applied In
           </h4>
           <div className="flex flex-wrap gap-2 text-xs">
             {linkedExperiences.map((exp) => (
@@ -150,7 +134,7 @@ export default function SkillTimeline({
       {category && (
         <div className="rounded-xl border border-border/70 bg-ctp-base/70 p-3">
           <p className="font-mono text-[11px] text-ctp-subtext0">
-            Illustrative path (not a verified chronology):
+            Progression path:
           </p>
           <p className="mt-1 font-mono text-xs text-ctp-text">
             {category.progressionPath.join(" → ")}

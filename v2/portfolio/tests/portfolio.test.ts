@@ -7,7 +7,9 @@ import {
 } from "../components/terminal/TerminalCommands";
 import {
   CONTACT_LINKS,
+  EDUCATION,
   EXPERIENCE,
+  IDENTITY,
   PROJECTS,
   SKILL_CATEGORIES,
   SKILLS,
@@ -38,7 +40,19 @@ test("terminal autocomplete matches command prefixes", () => {
   assert.deepEqual(getMatchingCommands("mu"), ["music"]);
 });
 
-test("portfolio skill graph and contact links have valid references", () => {
+test("portfolio data includes d8l25, Mahinda College, valid graph links, and zero placeholder leaks", () => {
+  assert.equal(IDENTITY.shortHandle, "d8l25");
+  assert.ok(
+    EDUCATION.some((edu) => edu.institution.includes("Mahinda College")),
+    "Education should include Mahinda College"
+  );
+
+  const eduResult = executeTerminalCommand("education");
+  assert.equal(eduResult.kind, "output");
+  assert.ok(
+    eduResult.lines.some((line) => line.text.includes("Mahinda College"))
+  );
+
   const skillIds = new Set(SKILLS.map((s) => s.id));
   const categoryIds = new Set(SKILL_CATEGORIES.map((c) => c.id));
   const projectIds = new Set(PROJECTS.map((p) => p.id));
@@ -57,5 +71,7 @@ test("portfolio skill graph and contact links have valid references", () => {
     }
   }
 
+  const serialized = JSON.stringify({ EXPERIENCE, EDUCATION, PROJECTS });
+  assert.doesNotMatch(serialized, /pending verification|verification pending/i);
   assert.equal(CONTACT_LINKS.length, 5);
 });

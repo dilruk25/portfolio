@@ -43,22 +43,24 @@ export default function HomePage() {
         onClose={() => setTerminalOpen(false)}
       />
 
-      <SkillTree
-        activeCategory={activeCategory}
-        onCategoryChange={setActiveCategory}
-        selectedSkillId={selectedSkillId}
-        onSelectSkill={setSelectedSkillId}
-      />
+      <div className="editorial-canvas">
+        <SkillTree
+          activeCategory={activeCategory}
+          onCategoryChange={setActiveCategory}
+          selectedSkillId={selectedSkillId}
+          onSelectSkill={setSelectedSkillId}
+        />
 
-      <SkillCards onInspectCategory={handleInspectCategory} />
+        <SkillCards onInspectCategory={handleInspectCategory} />
 
-      <ExperienceTimeline />
+        <ExperienceTimeline />
 
-      <EducationTimeline />
+        <EducationTimeline />
 
-      <ProjectShowcase />
+        <ProjectShowcase />
 
-      <ContactSection />
+        <ContactSection />
+      </div>
     </>
   );
 }

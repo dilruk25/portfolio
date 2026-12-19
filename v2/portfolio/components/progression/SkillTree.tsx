@@ -45,7 +45,7 @@ export default function SkillTree({
   return (
     <section
       id="progression"
-      className="border-b border-border/70 py-16 md:py-24"
+      className="border-t border-border/60 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">

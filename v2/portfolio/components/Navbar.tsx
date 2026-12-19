@@ -31,10 +31,11 @@ export default function Navbar() {
       >
         <Link
           href="/#workspace"
+          aria-label="d8l25 home"
           className="inline-flex items-center gap-1.5 font-mono text-sm font-bold tracking-tight text-ctp-text transition-colors hover:text-ctp-mauve"
         >
           <span className="text-ctp-mauve">/</span>
-          <span>dilruk</span>
+          <span>d8l25</span>
         </Link>
 
         {/* Desktop Links */}

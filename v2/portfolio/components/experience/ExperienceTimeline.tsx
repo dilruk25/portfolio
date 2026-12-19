@@ -8,7 +8,7 @@ export default function ExperienceTimeline() {
   return (
     <section
       id="experience"
-      className="border-b border-border/70 py-16 md:py-24"
+      className="border-t border-border/60 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
@@ -20,8 +20,8 @@ export default function ExperienceTimeline() {
             Engineering Experience
           </h2>
           <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
-            Backend engineering work focused on Java, Spring Boot microservices,
-            data persistence, and event-driven systems.
+            Backend engineering work centered on Java, Spring Boot services, and
+            clean API boundaries.
           </p>
         </div>
 
@@ -33,7 +33,7 @@ export default function ExperienceTimeline() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35 }}
-              className="relative rounded-2xl border border-border bg-ctp-mantle p-6 sm:p-7"
+              className="relative rounded-2xl border border-border bg-ctp-mantle/90 p-6 sm:p-7"
             >
               <span
                 className="absolute -left-[33px] top-7 size-3.5 rounded-full border-2 border-ctp-base bg-ctp-mauve sm:-left-[41px]"
@@ -49,47 +49,31 @@ export default function ExperienceTimeline() {
                     {item.title}
                   </p>
                 </div>
-                <span className="rounded-full border border-ctp-peach/40 bg-ctp-peach/10 px-3 py-1 font-mono text-xs text-ctp-peach">
-                  {item.period}
-                </span>
+                {item.period && (
+                  <span className="rounded-full border border-ctp-teal/35 bg-ctp-teal/10 px-3 py-1 font-mono text-xs text-ctp-teal">
+                    {item.period}
+                  </span>
+                )}
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
                 {item.summary}
               </p>
 
-              <div className="mt-5 grid gap-6 md:grid-cols-2">
-                <div>
-                  <h4 className="font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
-                    Engineering Responsibilities
-                  </h4>
-                  <ul className="mt-2.5 space-y-2 text-sm text-ctp-subtext1">
-                    {item.responsibilities.map((bullet) => (
-                      <li key={bullet} className="flex gap-2">
-                        <span className="text-ctp-mauve" aria-hidden="true">
-                          /
-                        </span>
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
-                    Notes & Verification
-                  </h4>
-                  <ul className="mt-2.5 space-y-2 text-sm text-ctp-subtext1">
-                    {item.highlights.map((note) => (
-                      <li key={note} className="flex gap-2">
-                        <span className="text-ctp-teal" aria-hidden="true">
-                          /
-                        </span>
-                        <span>{note}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="mt-5">
+                <h4 className="font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
+                  Key Focus Areas
+                </h4>
+                <ul className="mt-2.5 space-y-2 text-sm text-ctp-subtext1">
+                  {item.responsibilities.map((bullet) => (
+                    <li key={bullet} className="flex gap-2">
+                      <span className="text-ctp-mauve" aria-hidden="true">
+                        /
+                      </span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className="mt-6 flex flex-wrap gap-1.5 border-t border-border/70 pt-4">

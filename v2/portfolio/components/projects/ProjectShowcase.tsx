@@ -16,7 +16,6 @@ const SCOPE_OPTIONS: Array<"All" | ProjectScope> = [
   "All",
   "Personal",
   "Academic",
-  "Professional",
 ];
 
 const SCOPE_BADGE: Record<ProjectScope, string> = {
@@ -44,7 +43,7 @@ export default function ProjectShowcase() {
   return (
     <section
       id="projects"
-      className="border-b border-border/70 py-16 md:py-24"
+      className="border-t border-border/60 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -57,8 +56,7 @@ export default function ProjectShowcase() {
               Selected Builds &amp; Repositories
             </h2>
             <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
-              Personal builds, academic coursework, and BookTrail (candidate
-              showcase slot awaiting repository verification).
+              Personal and academic repositories from GitHub.
             </p>
           </div>
 
@@ -95,10 +93,9 @@ export default function ProjectShowcase() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.35, delay: index * 0.04 }}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-ctp-mantle p-6 transition-colors hover:border-ctp-surface2"
+                className="flex flex-col justify-between rounded-2xl border border-border bg-ctp-mantle/90 p-6 transition-colors hover:border-ctp-surface2"
               >
                 <div>
-                  {/* Preview Header Strip */}
                   <div className="mb-5 flex items-center justify-between rounded-xl border border-border/70 bg-ctp-crust/80 px-4 py-3 font-mono text-xs">
                     <span className="truncate text-ctp-subtext0">
                       ~/projects/{project.id}
@@ -123,12 +120,6 @@ export default function ProjectShowcase() {
                     {project.description}
                   </p>
 
-                  {project.verificationNote && (
-                    <p className="mt-3 rounded-lg border border-ctp-peach/35 bg-ctp-peach/10 px-3 py-2 font-mono text-xs text-ctp-peach">
-                      {project.verificationNote}
-                    </p>
-                  )}
-
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {project.technologies.map((tech) => (
                       <span
@@ -141,37 +132,20 @@ export default function ProjectShowcase() {
                   </div>
 
                   {expanded && (
-                    <div className="mt-5 space-y-4 border-t border-border/70 pt-4 text-sm">
-                      <div>
-                        <h4 className="font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
-                          Important Features
-                        </h4>
-                        <ul className="mt-1.5 space-y-1 text-ctp-subtext1">
-                          {project.features.map((feat) => (
-                            <li key={feat} className="flex gap-2">
-                              <span className="text-ctp-teal" aria-hidden="true">
-                                /
-                              </span>
-                              <span>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h4 className="font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
-                          Engineering Decisions
-                        </h4>
-                        <ul className="mt-1.5 space-y-1 text-ctp-subtext1">
-                          {project.engineeringDecisions.map((decision) => (
-                            <li key={decision} className="flex gap-2">
-                              <span className="text-ctp-mauve" aria-hidden="true">
-                                /
-                              </span>
-                              <span>{decision}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                    <div className="mt-5 border-t border-border/70 pt-4 text-sm">
+                      <h4 className="font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
+                        Highlights
+                      </h4>
+                      <ul className="mt-1.5 space-y-1 text-ctp-subtext1">
+                        {project.highlights.map((item) => (
+                          <li key={item} className="flex gap-2">
+                            <span className="text-ctp-teal" aria-hidden="true">
+                              /
+                            </span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   )}
                 </div>
@@ -185,7 +159,7 @@ export default function ProjectShowcase() {
                     aria-expanded={expanded}
                     className="inline-flex items-center gap-1 font-mono text-xs text-ctp-subtext1 transition-colors hover:text-ctp-text"
                   >
-                    <span>{expanded ? "Hide details" : "Engineering notes"}</span>
+                    <span>{expanded ? "Hide highlights" : "Highlights"}</span>
                     {expanded ? (
                       <ChevronUp className="size-3.5" aria-hidden="true" />
                     ) : (

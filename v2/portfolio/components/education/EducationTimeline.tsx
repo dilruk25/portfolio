@@ -8,7 +8,7 @@ export default function EducationTimeline() {
   return (
     <section
       id="education"
-      className="border-b border-border/70 bg-ctp-mantle/35 py-16 md:py-24"
+      className="border-t border-border/60 py-16 md:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
@@ -29,7 +29,7 @@ export default function EducationTimeline() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.35 }}
-              className="relative rounded-2xl border border-border bg-ctp-mantle p-6 sm:p-7"
+              className="relative rounded-2xl border border-border bg-ctp-mantle/90 p-6 sm:p-7"
             >
               <span
                 className="absolute -left-[33px] top-7 size-3.5 rounded-full border-2 border-ctp-base bg-ctp-teal sm:-left-[41px]"
@@ -50,35 +50,34 @@ export default function EducationTimeline() {
                     {edu.programme}
                   </p>
                 </div>
-                <div className="flex flex-col items-start gap-1 sm:items-end">
+                {edu.period && (
                   <span className="rounded-full border border-border bg-ctp-base px-3 py-1 font-mono text-xs text-ctp-subtext1">
-                    {edu.status}
-                  </span>
-                  <span className="font-mono text-xs text-ctp-peach">
                     {edu.period}
                   </span>
-                </div>
+                )}
               </div>
 
               <p className="mt-4 text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
                 {edu.description}
               </p>
 
-              <div className="mt-5 border-t border-border/70 pt-4">
-                <h4 className="font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
-                  Verified Academic Projects
-                </h4>
-                <ul className="mt-2.5 space-y-1.5 text-sm text-ctp-subtext1">
-                  {edu.courseworkAndProjects.map((entry) => (
-                    <li key={entry} className="flex gap-2">
-                      <span className="text-ctp-teal" aria-hidden="true">
-                        /
-                      </span>
-                      <span>{entry}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {edu.highlights && edu.highlights.length > 0 && (
+                <div className="mt-5 border-t border-border/70 pt-4">
+                  <h4 className="font-mono text-xs font-semibold text-ctp-subtext0 uppercase">
+                    Academic Projects
+                  </h4>
+                  <ul className="mt-2.5 space-y-1.5 text-sm text-ctp-subtext1">
+                    {edu.highlights.map((entry) => (
+                      <li key={entry} className="flex gap-2">
+                        <span className="text-ctp-teal" aria-hidden="true">
+                          /
+                        </span>
+                        <span>{entry}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </motion.article>
           ))}
         </div>

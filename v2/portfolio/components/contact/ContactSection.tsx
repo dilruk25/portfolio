@@ -21,7 +21,7 @@ const LINK_ICON: Record<string, typeof GitBranch> = {
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="bg-ctp-mantle/35 py-16 md:py-24">
+    <section id="contact" className="border-t border-border/60 py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
           <p className="inline-flex items-center gap-2 font-mono text-xs text-ctp-teal uppercase">
