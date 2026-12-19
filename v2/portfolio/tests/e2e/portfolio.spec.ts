@@ -225,12 +225,27 @@ test.describe("Portfolio UI integration", () => {
     await expect(page.getByTestId("slash-cursor")).toHaveCount(0);
   });
 
-  test("maintains zero horizontal overflow at 320px and supports mobile drawer", async ({
+  test("maintains zero horizontal overflow at 320px, zero top gap on tall 338x1180, and supports mobile drawer", async ({
     page,
     isMobile,
   }) => {
     test.skip(!isMobile, "320px mobile-only layout and drawer test");
 
+    await page.setViewportSize({ width: 338, height: 1180 });
+    await page.goto("/");
+
+    const gap = await page.evaluate(() => {
+      const header = document.querySelector("header");
+      const heroImg = document.querySelector("#workspace img");
+      if (!header || !heroImg) return 999;
+      return (
+        heroImg.getBoundingClientRect().top -
+        header.getBoundingClientRect().bottom
+      );
+    });
+    expect(gap).toBeLessThanOrEqual(2);
+
+    await page.setViewportSize({ width: 320, height: 568 });
     await page.goto("/");
 
     const scrollMetrics = await page.evaluate(() => ({

@@ -16,7 +16,7 @@ export default function RainyWorkspace({
   return (
     <section
       id="workspace"
-      className="relative flex min-h-[calc(100svh-3.5rem)] w-full flex-col justify-center overflow-hidden bg-ctp-base pb-8 lg:pb-0"
+      className="relative flex w-full flex-col justify-start overflow-hidden bg-ctp-base pb-8 lg:pb-0"
     >
       {/* Full-bleed borderless anime workspace capped to viewport height */}
       <div className="relative mx-auto w-full max-w-[calc((100svh-3.5rem)*16/9)]">
