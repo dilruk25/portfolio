@@ -1,0 +1,277 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("Portfolio UI integration", () => {
+  test("renders all 8 portfolio sections and verified content", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await expect(
+      page.getByRole("link", { name: "d8l25 home" })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "DILRUK JAYASINGHE" })
+    ).toBeVisible();
+    await expect(page.getByText("Full-stack curious")).toBeVisible();
+
+    await expect(page.locator("#workspace")).toBeVisible();
+    await expect(page.locator("#progression")).toBeVisible();
+    await expect(page.locator("#skills")).toBeVisible();
+    await expect(page.locator("#experience")).toBeVisible();
+    await expect(page.locator("#education")).toBeVisible();
+    await expect(page.locator("#projects")).toBeVisible();
+    await expect(page.locator("#contact")).toBeVisible();
+
+    await expect(page.getByText("Circles.Life").first()).toBeVisible();
+    await expect(
+      page.getByText("Informatics Institute of Technology (IIT)")
+    ).toBeVisible();
+    await expect(page.getByText("Mahinda College")).toBeVisible();
+
+    for (const label of [
+      "GitHub",
+      "LinkedIn",
+      "Email",
+      "LeetCode",
+      "Stack Overflow",
+    ]) {
+      await expect(
+        page.locator("#contact").getByRole("link", { name: new RegExp(label) })
+      ).toBeVisible();
+    }
+    await expect(
+      page.getByText("Let's build something meaningful.")
+    ).toBeVisible();
+  });
+
+  test("toggles Catppuccin Latte and Mocha themes and persists across reload", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await page.getByRole("button", { name: "Use Latte theme" }).click();
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+    const latteBg = await page.evaluate(
+      () => getComputedStyle(document.body).backgroundColor
+    );
+    expect(latteBg).toBe("rgb(239, 241, 245)");
+
+    await page.reload();
+    await expect(page.locator("html")).not.toHaveClass(/dark/);
+
+    await page.getByRole("button", { name: "Use Mocha theme" }).click();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+    const mochaBg = await page.evaluate(
+      () => getComputedStyle(document.body).backgroundColor
+    );
+    expect(mochaBg).toBe("rgb(30, 30, 46)");
+
+    await page.reload();
+    await expect(page.locator("html")).toHaveClass(/dark/);
+  });
+
+  test("opens interactive terminal from hero monitor and runs allowlisted commands", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    await page
+      .getByRole("button", { name: "Open interactive workspace terminal" })
+      .click();
+
+    const dialog = page.getByRole("dialog", {
+      name: "Interactive developer workspace terminal",
+    });
+    await expect(dialog).toBeVisible();
+
+    const input = page.locator("#workspace-terminal-input");
+    await input.fill("mu");
+    await input.press("Tab");
+    await expect(input).toHaveValue("music");
+    await input.press("Enter");
+
+    await expect(
+      dialog.getByText("Now vibing to: EDM / Dance / Trance / Pop")
+    ).toBeVisible();
+
+    await input.fill("secret");
+    await input.press("Enter");
+    await expect(dialog.getByText("// Hidden workspace note")).toBeVisible();
+
+    // Verify ArrowUp recalls previous command history.
+    await input.press("ArrowUp");
+    await expect(input).toHaveValue("secret");
+
+    await input.fill("rm -rf /");
+    await input.press("Enter");
+    await expect(dialog.getByText(/Safe allowlist only/)).toBeVisible();
+
+    await dialog.getByRole("button", { name: "education", exact: true }).click();
+    await expect(dialog.getByText(/Mahinda College/)).toBeVisible();
+
+    await dialog.getByRole("button", { name: "clear", exact: true }).click();
+    await expect(
+      dialog.getByText("// Hidden workspace note")
+    ).not.toBeVisible();
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).not.toBeVisible();
+  });
+
+  test("interacts with SkillTree nodes, filters, and jumps from SkillCards", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const inspector = page.getByRole("complementary", {
+      name: "Selected technology details",
+    });
+    await expect(
+      inspector.getByRole("heading", { name: "Java" })
+    ).toBeVisible();
+
+    await page.getByRole("tab", { name: "AI & ML" }).click();
+    await expect(
+      inspector.getByRole("heading", { name: "Python" })
+    ).toBeVisible();
+
+    await page
+      .locator("#progression")
+      .getByRole("button", { name: /Jupyter Notebook/ })
+      .first()
+      .click();
+    await expect(
+      inspector.getByRole("heading", { name: "Jupyter Notebook" })
+    ).toBeVisible();
+
+    // Jump via connected technology pill inside SkillTimeline inspector.
+    await inspector
+      .getByRole("button", { name: "Reinforcement Learning", exact: true })
+      .click();
+    await expect(
+      inspector.getByRole("heading", { name: "Reinforcement Learning" })
+    ).toBeVisible();
+
+    // Jump from SkillCards back into SkillTree.
+    await page.getByRole("tab", { name: "All Paths" }).click();
+    const databasesCard = page
+      .locator("#skills article")
+      .filter({ hasText: "Databases & Caching" });
+    await databasesCard
+      .getByRole("link", { name: /Explore in skill progression/ })
+      .click();
+
+    await expect(
+      page.getByRole("tab", { name: "Databases" })
+    ).toHaveAttribute("aria-selected", "true");
+    await expect(
+      inspector.getByRole("heading", { name: "MySQL" })
+    ).toBeVisible();
+  });
+
+  test("filters projects by scope and toggles highlights", async ({ page }) => {
+    await page.goto("/");
+
+    const projectsSection = page.locator("#projects");
+    await projectsSection
+      .getByRole("button", { name: "Personal", exact: true })
+      .click();
+
+    await expect(
+      projectsSection.getByRole("heading", { name: "CommunityCare" })
+    ).toBeVisible();
+    await expect(
+      projectsSection.getByRole("heading", { name: "Occacia" })
+    ).not.toBeVisible();
+
+    const communityCard = projectsSection
+      .locator("article")
+      .filter({ hasText: "CommunityCare" });
+    const toggle = communityCard.getByRole("button", { name: "Highlights" });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      communityCard.getByText(/shipped the app in one day/i)
+    ).toBeVisible();
+
+    await projectsSection
+      .getByRole("button", { name: "All", exact: true })
+      .click();
+    await expect(
+      projectsSection.getByRole("heading", { name: "Occacia" })
+    ).toBeVisible();
+  });
+
+  test("shows shaking slash cursor only on fine-pointer desktop without reduced motion", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "SlashCursor disables on touch/mobile pointers");
+
+    await page.goto("/");
+    const cursor = page.getByTestId("slash-cursor");
+    await expect(cursor).toBeAttached();
+
+    const terminalBtn = page.getByRole("button", { name: "Enter Terminal" });
+    const box = await terminalBtn.boundingBox();
+    expect(box).not.toBeNull();
+    if (box) {
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(cursor.locator("span")).toHaveClass(/animate-slash-shake/);
+    }
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    await expect(page.getByTestId("slash-cursor")).toHaveCount(0);
+  });
+
+  test("maintains zero horizontal overflow at 320px and supports mobile drawer", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "320px mobile-only layout and drawer test");
+
+    await page.goto("/");
+
+    const scrollMetrics = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(scrollMetrics.scrollWidth).toBeLessThanOrEqual(
+      scrollMetrics.innerWidth
+    );
+
+    const menuBtn = page.getByRole("button", { name: "Open navigation menu" });
+    await menuBtn.click();
+    await expect(
+      page.getByRole("button", { name: "Close navigation menu" })
+    ).toHaveAttribute("aria-expanded", "true");
+    await page.getByRole("link", { name: "Projects" }).click();
+    await expect(
+      page.getByRole("button", { name: "Open navigation menu" })
+    ).toHaveAttribute("aria-expanded", "false");
+
+    // Open terminal on 320px and verify no horizontal overflow inside dialog.
+    await page
+      .getByRole("button", { name: "Open interactive terminal" })
+      .click();
+    const dialog = page.getByRole("dialog", {
+      name: "Interactive developer workspace terminal",
+    });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("button", { name: "projects", exact: true }).click();
+
+    const dialogMetrics = await dialog.evaluate((el) => ({
+      scrollWidth: el.scrollWidth,
+      clientWidth: el.clientWidth,
+    }));
+    expect(dialogMetrics.scrollWidth).toBeLessThanOrEqual(
+      dialogMetrics.clientWidth
+    );
+  });
+
+  test("redirects /projects route to /#projects", async ({ page }) => {
+    await page.goto("/projects");
+    await page.waitForURL(/#projects$/);
+  });
+});

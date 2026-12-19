@@ -56,6 +56,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={openTerminal}
+            aria-label="Open interactive terminal"
             className="inline-flex items-center gap-1.5 rounded-full border border-border bg-ctp-mantle px-2.5 py-1.5 font-mono text-xs text-ctp-teal transition-colors hover:border-ctp-teal/70 sm:px-3 sm:py-1"
           >
             <Terminal className="size-3.5" aria-hidden="true" />

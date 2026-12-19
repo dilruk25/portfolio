@@ -82,5 +82,14 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      - name: Run Tests
-        run: npm test
+      - name: Run Unit Tests
+        run: npm run test:unit
+
+      - name: Build Static Export for Browser Integration Tests
+        run: npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Browser Integration Tests
+        run: npm run test:integration
