@@ -178,18 +178,11 @@
 
 .editorial-canvas {
   background-color: var(--ctp-base);
-  background-image:
-    radial-gradient(
-      color-mix(in srgb, var(--ctp-overlay0) 18%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      var(--ctp-base) 0%,
-      color-mix(in srgb, var(--ctp-mantle) 55%, var(--ctp-base)) 100%
-    );
-  background-size: 28px 28px, 100% 100%;
-  background-position: 0 0, 0 0;
+}
+
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  opacity: 0.03;
 }
 
 @keyframes rain-fall {
@@ -268,6 +261,23 @@
   }
 }
 
+@keyframes mist-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.42;
+  }
+  82% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-26px, 108vh, 0);
+    opacity: 0;
+  }
+}
+
 .animate-rain-drop {
   animation: rain-fall var(--rain-dur, 1.5s) linear var(--rain-delay, 0s) infinite;
 }
@@ -288,6 +298,10 @@
   animation: slash-shake 320ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
+.animate-mist-fall {
+  animation: mist-fall var(--mist-dur, 11s) linear var(--mist-delay, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -297,7 +311,8 @@
   .animate-steam,
   .animate-window-glint,
   .animate-code-cursor,
-  .animate-slash-shake {
+  .animate-slash-shake,
+  .animate-mist-fall {
     animation: none !important;
   }
 }
