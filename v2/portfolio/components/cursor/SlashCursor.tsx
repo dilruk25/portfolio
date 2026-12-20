@@ -72,6 +72,39 @@ export default function SlashCursor() {
       }
     };
 
+    const tick = () => {
+      rafId = 0;
+      currentX += (targetX - currentX) * 0.28;
+      currentY += (targetY - currentY) * 0.28;
+      cursor.style.transform = `translate3d(${currentX + 10}px, ${currentY - 12}px, 0)`;
+
+      const dist = Math.hypot(targetX - points[0].x, targetY - points[0].y);
+      trailAlpha = dist > 0.8 ? 1 : trailAlpha < 0.01 ? 0 : trailAlpha * 0.88;
+      points[0].x += (targetX - points[0].x) * 0.38;
+      points[0].y += (targetY - points[0].y) * 0.38;
+      for (let i = 1; i < TRAIL_COUNT; i++) {
+        points[i].x += (points[i - 1].x - points[i].x) * 0.38;
+        points[i].y += (points[i - 1].y - points[i].y) * 0.38;
+      }
+      for (let i = 0; i < TRAIL_COUNT; i++) {
+        const node = trailNodes[i];
+        if (!node) continue;
+        const scale = 1 - i * 0.08;
+        node.style.opacity = String(trailAlpha * (1 - i / TRAIL_COUNT));
+        node.style.transform = `translate3d(${points[i].x - 20}px, ${points[i].y - 20}px, 0) scale(${scale})`;
+      }
+
+      if (Math.hypot(targetX - currentX, targetY - currentY) > 0.2 || trailAlpha > 0) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const scheduleTick = () => {
+      if (rafId === 0) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
       targetX = e.clientX;
@@ -88,6 +121,7 @@ export default function SlashCursor() {
         cursor.style.opacity = "1";
         trail.style.opacity = "1";
       }
+      scheduleTick();
     };
 
     const onPointerOver = (e: PointerEvent) => {
@@ -108,36 +142,12 @@ export default function SlashCursor() {
       cursor.style.opacity = "0";
       trail.style.opacity = "0";
       setInteractiveState(false);
-    };
-
-    const tick = () => {
-      currentX += (targetX - currentX) * 0.28;
-      currentY += (targetY - currentY) * 0.28;
-      cursor.style.transform = `translate3d(${currentX + 10}px, ${currentY - 12}px, 0)`;
-
-      const dist = Math.hypot(targetX - points[0].x, targetY - points[0].y);
-      trailAlpha = dist > 0.8 ? 1 : Math.max(0, trailAlpha * 0.88);
-      points[0].x += (targetX - points[0].x) * 0.38;
-      points[0].y += (targetY - points[0].y) * 0.38;
-      for (let i = 1; i < TRAIL_COUNT; i++) {
-        points[i].x += (points[i - 1].x - points[i].x) * 0.38;
-        points[i].y += (points[i - 1].y - points[i].y) * 0.38;
-      }
-      for (let i = 0; i < TRAIL_COUNT; i++) {
-        const node = trailNodes[i];
-        if (!node) continue;
-        const scale = 1 - i * 0.08;
-        node.style.opacity = String(trailAlpha * (1 - i / TRAIL_COUNT));
-        node.style.transform = `translate3d(${points[i].x - 20}px, ${points[i].y - 20}px, 0) scale(${scale})`;
-      }
-
-      rafId = window.requestAnimationFrame(tick);
+      scheduleTick();
     };
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("pointerover", onPointerOver, { passive: true });
     document.addEventListener("mouseleave", onPointerLeave);
-    rafId = window.requestAnimationFrame(tick);
 
     return () => {
       window.cancelAnimationFrame(rafId);

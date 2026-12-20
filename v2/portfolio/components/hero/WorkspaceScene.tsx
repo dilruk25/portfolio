@@ -62,7 +62,7 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
     <div className="relative aspect-video w-full overflow-hidden select-none">
       {/* Catppuccin Latte (soft overcast daylight workspace) */}
       <Image
-        src={`${BASE_PATH}/images/workspace-latte.jpg`}
+        src={`${BASE_PATH}/images/workspace-latte.webp`}
         alt="Anime illustration of a bearded software engineer coding by a large rainy overcast window"
         fill
         sizes="100vw"
@@ -71,7 +71,7 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
 
       {/* Catppuccin Mocha (rainy-night workspace) */}
       <Image
-        src={`${BASE_PATH}/images/workspace-mocha.jpg`}
+        src={`${BASE_PATH}/images/workspace-mocha.webp`}
         alt="Anime illustration of a bearded software engineer coding by a large rainy-night city window"
         fill
         sizes="100vw"

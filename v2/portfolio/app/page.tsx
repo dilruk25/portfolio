@@ -50,7 +50,7 @@ export default function HomePage() {
         {/* Tactile film grain, architectural frame rails, and scroll-linked rail */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-x-clip">
           <div className="sticky top-14 h-[calc(100vh-3.5rem)] w-full overflow-hidden">
-            <div className="editorial-grain absolute inset-0" />
+            <div className="editorial-grain absolute inset-0 hidden md:block" />
 
             <div className="relative mx-auto h-full max-w-6xl border-x border-ctp-surface1/25">
               <motion.div
