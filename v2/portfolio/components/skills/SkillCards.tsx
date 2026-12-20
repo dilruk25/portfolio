@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "motion/react";
 import { ArrowUpRight, BrainCircuit, Database, Layers, Radio, Server, Wrench } from "lucide-react";
+import SectionLink from "@/components/SectionLink";
 import { SKILL_CATEGORIES, SKILLS, type SkillCategoryId } from "@/lib/portfolio-data";
 
 const CATEGORY_ICON: Record<SkillCategoryId, typeof Server> = {
@@ -81,14 +81,14 @@ export default function SkillCards({ onInspectCategory }: SkillCardsProps) {
                 </div>
 
                 <div className="mt-6 border-t border-border/70 pt-4">
-                  <Link
+                  <SectionLink
                     href="/#progression"
                     onClick={() => onInspectCategory(category.id, firstSkillId)}
                     className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ctp-mauve transition-colors hover:text-ctp-teal"
                   >
                     <span>Explore in skill progression</span>
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </Link>
+                  </SectionLink>
                 </div>
               </motion.article>
             );

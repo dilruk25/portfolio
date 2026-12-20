@@ -284,21 +284,26 @@ test.describe("Portfolio UI integration", () => {
     }
   });
 
-  test("navigates via desktop navbar links and footer back-to-top link", async ({
+  test("navigates via desktop navbar links and footer back-to-top link without stacking hashes", async ({
     page,
     isMobile,
   }) => {
     test.skip(isMobile, "Desktop navbar is hidden below lg breakpoint");
 
-    await page.goto("/");
-    await page
-      .getByRole("navigation", { name: "Primary navigation" })
-      .getByRole("link", { name: "Skills" })
-      .click();
-    await page.waitForURL(/#skills$/);
+    await page.goto("/#workspace");
+    const nav = page.getByRole("navigation", { name: "Primary navigation" });
+
+    await nav.getByRole("link", { name: "d8l25 home" }).click();
+    await expect(page).toHaveURL(/\/#workspace$/);
+
+    await nav.getByRole("link", { name: "Skills" }).click();
+    await expect(page).toHaveURL(/\/#skills$/);
+
+    await nav.getByRole("link", { name: "Workspace" }).click();
+    await expect(page).toHaveURL(/\/#workspace$/);
 
     await page.getByRole("contentinfo").getByRole("link", { name: "Back to workspace" }).click();
-    await page.waitForURL(/#workspace$/);
+    await expect(page).toHaveURL(/\/#workspace$/);
   });
 
   test("exposes SEO metadata, Person JSON-LD, robots.txt, and sitemap.xml", async ({

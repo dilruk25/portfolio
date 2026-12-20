@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { Menu, Terminal, X } from "lucide-react";
+import SectionLink from "@/components/SectionLink";
 import ThemeToggle from "@/components/theme/ThemeToggle";
 import { Button } from "@/components/ui/button";
 
@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { href: "/#education", label: "Education" },
   { href: "/#projects", label: "Projects" },
   { href: "/#contact", label: "Contact" },
-];
+] as const;
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -30,25 +30,25 @@ export default function Navbar() {
         aria-label="Primary navigation"
         className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:px-8"
       >
-        <Link
+        <SectionLink
           href="/#workspace"
           aria-label="d8l25 home"
           className="inline-flex items-center gap-1.5 font-mono text-sm font-bold tracking-tight text-ctp-text transition-colors hover:text-ctp-mauve"
         >
           <span className="text-ctp-mauve">/</span>
           <span>d8l25</span>
-        </Link>
+        </SectionLink>
 
         {/* Desktop Links */}
         <ul className="hidden items-center gap-5 lg:flex">
           {NAV_LINKS.map((item) => (
             <li key={item.href}>
-              <Link
+              <SectionLink
                 href={item.href}
                 className="text-xs font-medium text-ctp-subtext1 transition-colors hover:text-ctp-teal"
               >
                 {item.label}
-              </Link>
+              </SectionLink>
             </li>
           ))}
         </ul>
@@ -92,13 +92,13 @@ export default function Navbar() {
           <ul className="grid grid-cols-2 gap-2">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
-                <Link
+                <SectionLink
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className="block rounded-lg px-3 py-2 text-sm text-ctp-subtext1 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text"
                 >
                   {item.label}
-                </Link>
+                </SectionLink>
               </li>
             ))}
           </ul>

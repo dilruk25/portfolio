@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import type { SkillCategoryId } from "@/lib/portfolio-data";
+import SectionLink from "@/components/SectionLink";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -90,22 +90,22 @@ export default function SkillTimeline({ skill, onSelectSkill }: SkillTimelinePro
           </h4>
           <div className="flex flex-wrap gap-2 text-xs">
             {linkedExperiences.map((exp) => (
-              <Link
+              <SectionLink
                 key={exp.id}
                 href="/#experience"
                 className="rounded-md border border-ctp-mauve/30 bg-ctp-mauve/10 px-2.5 py-1 text-ctp-mauve hover:bg-ctp-mauve/20"
               >
                 {exp.company}
-              </Link>
+              </SectionLink>
             ))}
             {linkedProjects.map((proj) => (
-              <Link
+              <SectionLink
                 key={proj.id}
                 href="/#projects"
                 className="rounded-md border border-ctp-teal/30 bg-ctp-teal/10 px-2.5 py-1 text-ctp-teal hover:bg-ctp-teal/20"
               >
                 {proj.name}
-              </Link>
+              </SectionLink>
             ))}
           </div>
         </div>

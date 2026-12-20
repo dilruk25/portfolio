@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { ArrowUp } from "lucide-react";
+import SectionLink from "@/components/SectionLink";
 
 export default function Footer() {
   return (
@@ -9,13 +9,13 @@ export default function Footer() {
           <span className="text-ctp-mauve">/</span> Dilruk Jayasinghe · Catppuccin Mocha &amp; Latte
           lover
         </p>
-        <Link
+        <SectionLink
           href="/#workspace"
           className="inline-flex items-center gap-1 font-mono text-ctp-subtext1 transition-colors hover:text-ctp-teal"
         >
           <span>Back to workspace</span>
           <ArrowUp className="size-3.5" aria-hidden="true" />
-        </Link>
+        </SectionLink>
       </div>
     </footer>
   );
