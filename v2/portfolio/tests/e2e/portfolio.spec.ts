@@ -301,6 +301,34 @@ test.describe("Portfolio UI integration", () => {
     await page.waitForURL(/#workspace$/);
   });
 
+  test("exposes SEO metadata, Person JSON-LD, robots.txt, and sitemap.xml", async ({
+    page,
+    request,
+  }) => {
+    await page.goto("/");
+
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://dilruk25.github.io/portfolio/"
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      "https://dilruk25.github.io/portfolio/images/workspace-mocha.jpg"
+    );
+
+    const jsonLd = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(jsonLd).toContain('"Dilruk Jayasinghe"');
+    expect(jsonLd).toContain('"@type":"Person"');
+
+    const robotsRes = await request.get("/robots.txt");
+    expect(robotsRes.status()).toBe(200);
+    expect(await robotsRes.text()).toContain("https://dilruk25.github.io/portfolio/sitemap.xml");
+
+    const sitemapRes = await request.get("/sitemap.xml");
+    expect(sitemapRes.status()).toBe(200);
+    expect(await sitemapRes.text()).toContain("https://dilruk25.github.io/portfolio/");
+  });
+
   test("redirects /projects route to /#projects", async ({ page }) => {
     await page.goto("/projects");
     await page.waitForURL(/#projects$/);
