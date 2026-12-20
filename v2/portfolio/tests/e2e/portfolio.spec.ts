@@ -320,7 +320,7 @@ test.describe("Portfolio UI integration", () => {
           )
           ?.getBoundingClientRect();
         const scrollCue = document
-          .querySelector('#workspace > div:last-child a[href="#progression"]')
+          .querySelector('#workspace > div:last-child a[href$="#progression"]')
           ?.getBoundingClientRect();
 
         return {

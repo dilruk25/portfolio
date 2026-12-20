@@ -10,6 +10,7 @@ import {
   GitBranch,
 } from "lucide-react";
 import { PROJECTS, type ProjectScope } from "@/lib/portfolio-data";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const SCOPE_OPTIONS: Array<"All" | ProjectScope> = [
@@ -66,19 +67,21 @@ export default function ProjectShowcase() {
             className="flex flex-wrap gap-1.5"
           >
             {SCOPE_OPTIONS.map((scope) => (
-              <button
+              <Button
                 key={scope}
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => setScopeFilter(scope)}
                 className={cn(
-                  "rounded-full border px-3 py-1 font-mono text-xs transition-colors",
+                  "h-auto rounded-full px-3 py-1 font-mono text-xs",
                   scopeFilter === scope
-                    ? "border-ctp-teal bg-ctp-teal/15 text-ctp-teal"
-                    : "border-border bg-ctp-mantle text-ctp-subtext1 hover:text-ctp-text"
+                    ? "border-ctp-teal bg-ctp-teal/15 text-ctp-teal hover:bg-ctp-teal/15 hover:text-ctp-teal dark:border-ctp-teal dark:bg-ctp-teal/15 dark:hover:bg-ctp-teal/15"
+                    : "border-border bg-ctp-mantle text-ctp-subtext1 hover:bg-ctp-mantle hover:text-ctp-text dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle"
                 )}
               >
                 {scope}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -151,13 +154,15 @@ export default function ProjectShowcase() {
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
-                  <button
+                  <Button
                     type="button"
+                    variant="ghost"
+                    size="xs"
                     onClick={() =>
                       setExpandedId(expanded ? null : project.id)
                     }
                     aria-expanded={expanded}
-                    className="inline-flex items-center gap-1 font-mono text-xs text-ctp-subtext1 transition-colors hover:text-ctp-text"
+                    className="h-auto px-0 font-mono text-xs text-ctp-subtext1 hover:bg-transparent hover:text-ctp-text dark:hover:bg-transparent"
                   >
                     <span>{expanded ? "Hide highlights" : "Highlights"}</span>
                     {expanded ? (
@@ -165,7 +170,7 @@ export default function ProjectShowcase() {
                     ) : (
                       <ChevronDown className="size-3.5" aria-hidden="true" />
                     )}
-                  </button>
+                  </Button>
 
                   <div className="flex items-center gap-3">
                     {project.githubUrl && (

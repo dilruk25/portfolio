@@ -9,6 +9,7 @@ import {
 } from "@/lib/portfolio-data";
 import SkillNode from "@/components/progression/SkillNode";
 import SkillTimeline from "@/components/progression/SkillTimeline";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface SkillTreeProps {
@@ -71,27 +72,31 @@ export default function SkillTree({
           aria-label="Filter skill tree by category"
           className="mt-8 flex flex-wrap gap-2"
         >
-          <button
+          <Button
             type="button"
             role="tab"
+            variant="outline"
+            size="sm"
             aria-selected={activeCategory === "all"}
             onClick={() => onCategoryChange("all")}
             className={cn(
-              "rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors",
+              "h-auto rounded-full px-3.5 py-1.5 font-mono text-xs",
               activeCategory === "all"
-                ? "border-ctp-mauve bg-ctp-mauve/15 text-ctp-mauve"
-                : "border-border bg-ctp-mantle text-ctp-subtext1 hover:text-ctp-text"
+                ? "border-ctp-mauve bg-ctp-mauve/15 text-ctp-mauve hover:bg-ctp-mauve/15 hover:text-ctp-mauve dark:border-ctp-mauve dark:bg-ctp-mauve/15 dark:hover:bg-ctp-mauve/15"
+                : "border-border bg-ctp-mantle text-ctp-subtext1 hover:bg-ctp-mantle hover:text-ctp-text dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle"
             )}
           >
             All Paths
-          </button>
+          </Button>
           {SKILL_CATEGORIES.map((category) => {
             const active = activeCategory === category.id;
             return (
-              <button
+              <Button
                 key={category.id}
                 type="button"
                 role="tab"
+                variant="outline"
+                size="sm"
                 aria-selected={active}
                 onClick={() => {
                   onCategoryChange(category.id);
@@ -101,14 +106,14 @@ export default function SkillTree({
                   if (firstSkill) onSelectSkill(firstSkill.id);
                 }}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 font-mono text-xs transition-colors",
+                  "h-auto rounded-full px-3.5 py-1.5 font-mono text-xs",
                   active
-                    ? "border-ctp-teal bg-ctp-teal/15 text-ctp-teal"
-                    : "border-border bg-ctp-mantle text-ctp-subtext1 hover:text-ctp-text"
+                    ? "border-ctp-teal bg-ctp-teal/15 text-ctp-teal hover:bg-ctp-teal/15 hover:text-ctp-teal dark:border-ctp-teal dark:bg-ctp-teal/15 dark:hover:bg-ctp-teal/15"
+                    : "border-border bg-ctp-mantle text-ctp-subtext1 hover:bg-ctp-mantle hover:text-ctp-text dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle"
                 )}
               >
                 {category.shortLabel}
-              </button>
+              </Button>
             );
           })}
         </div>

@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import type { SkillCategoryId } from "@/lib/portfolio-data";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface SkillTimelineProps {
@@ -89,14 +91,16 @@ export default function SkillTimeline({
           </h4>
           <div className="flex flex-wrap gap-1.5">
             {relatedSkills.map((rel) => (
-              <button
+              <Button
                 key={rel.id}
                 type="button"
+                variant="outline"
+                size="xs"
                 onClick={() => onSelectSkill(rel.id)}
-                className="rounded-lg border border-border bg-ctp-base px-2.5 py-1 font-mono text-xs text-ctp-subtext1 transition-colors hover:border-ctp-teal/70 hover:text-ctp-teal"
+                className="h-auto rounded-lg border-border bg-ctp-base px-2.5 py-1 font-mono text-xs text-ctp-subtext1 hover:border-ctp-teal/70 hover:bg-ctp-base hover:text-ctp-teal dark:border-border dark:bg-ctp-base dark:hover:bg-ctp-base"
               >
                 {rel.name}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -110,22 +114,22 @@ export default function SkillTimeline({
           </h4>
           <div className="flex flex-wrap gap-2 text-xs">
             {linkedExperiences.map((exp) => (
-              <a
+              <Link
                 key={exp.id}
-                href="#experience"
+                href="/#experience"
                 className="rounded-md border border-ctp-mauve/30 bg-ctp-mauve/10 px-2.5 py-1 text-ctp-mauve hover:bg-ctp-mauve/20"
               >
                 {exp.company}
-              </a>
+              </Link>
             ))}
             {linkedProjects.map((proj) => (
-              <a
+              <Link
                 key={proj.id}
-                href="#projects"
+                href="/#projects"
                 className="rounded-md border border-ctp-teal/30 bg-ctp-teal/10 px-2.5 py-1 text-ctp-teal hover:bg-ctp-teal/20"
               >
                 {proj.name}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

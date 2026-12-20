@@ -11,6 +11,7 @@ import {
 import TerminalOutput, {
   type TerminalEntry,
 } from "@/components/terminal/TerminalOutput";
+import { Button } from "@/components/ui/button";
 
 interface TerminalWindowProps {
   open: boolean;
@@ -169,28 +170,32 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
                   <span className="truncate">dilruk@workspace: ~/portfolio</span>
                 </span>
               </div>
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={onClose}
                 aria-label="Return to portfolio"
-                className="inline-flex shrink-0 items-center gap-1 rounded-md border border-border px-2.5 py-1 font-mono text-xs text-ctp-subtext1 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text focus-visible:outline-2 focus-visible:outline-ctp-mauve"
+                className="h-auto shrink-0 rounded-md border-border bg-transparent px-2.5 py-1 font-mono text-xs text-ctp-subtext1 hover:bg-ctp-surface0 hover:text-ctp-text focus-visible:outline-2 focus-visible:outline-ctp-mauve dark:border-border dark:bg-transparent dark:hover:bg-ctp-surface0"
               >
                 <X className="size-3.5" aria-hidden="true" />
                 <span className="hidden sm:inline">Exit</span>
-              </button>
+              </Button>
             </div>
 
             {/* Quick-Tap Command Chips (horizontally scrollable on mobile) */}
             <div className="flex flex-nowrap gap-1.5 overflow-x-auto border-b border-border/70 bg-ctp-base/60 px-3.5 py-2 sm:flex-wrap sm:px-4 sm:py-2.5">
               {ALLOWED_COMMANDS.map((cmd) => (
-                <button
+                <Button
                   key={cmd}
                   type="button"
+                  variant="outline"
+                  size="xs"
                   onClick={() => runCommand(cmd)}
-                  className="shrink-0 rounded-md border border-border bg-ctp-mantle px-2.5 py-1 font-mono text-xs text-ctp-subtext1 transition-colors hover:border-ctp-teal/70 hover:text-ctp-teal focus-visible:outline-2 focus-visible:outline-ctp-mauve sm:py-0.5"
+                  className="h-auto shrink-0 rounded-md border-border bg-ctp-mantle px-2.5 py-1 font-mono text-xs text-ctp-subtext1 hover:border-ctp-teal/70 hover:bg-ctp-mantle hover:text-ctp-teal focus-visible:outline-2 focus-visible:outline-ctp-mauve dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle sm:py-0.5"
                 >
                   {cmd}
-                </button>
+                </Button>
               ))}
             </div>
 
@@ -231,12 +236,14 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
                   spellCheck={false}
                   className="min-w-0 flex-1 bg-transparent text-ctp-text placeholder:text-ctp-overlay0 focus:outline-none"
                 />
-                <button
+                <Button
                   type="submit"
-                  className="rounded-md bg-ctp-surface0 px-2.5 py-1 text-xs text-ctp-mauve transition-colors hover:bg-ctp-surface1"
+                  variant="secondary"
+                  size="xs"
+                  className="h-auto rounded-md bg-ctp-surface0 px-2.5 py-1 text-xs text-ctp-mauve hover:bg-ctp-surface1"
                 >
                   Run
-                </button>
+                </Button>
               </div>
               {input.trim().length > 0 && matches.length > 0 && matches[0] !== input.trim().toLowerCase() && (
                 <p className="mt-1 font-mono text-[11px] text-ctp-subtext0">

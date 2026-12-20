@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "motion/react";
 import {
   ArrowUpRight,
@@ -99,14 +100,14 @@ export default function SkillCards({ onInspectCategory }: SkillCardsProps) {
                 </div>
 
                 <div className="mt-6 border-t border-border/70 pt-4">
-                  <a
-                    href="#progression"
+                  <Link
+                    href="/#progression"
                     onClick={() => onInspectCategory(category.id, firstSkillId)}
                     className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ctp-mauve transition-colors hover:text-ctp-teal"
                   >
                     <span>Explore in skill progression</span>
                     <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </a>
+                  </Link>
                 </div>
               </motion.article>
             );

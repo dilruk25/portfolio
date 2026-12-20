@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Menu, Terminal, X } from "lucide-react";
 import ThemeToggle from "@/components/theme/ThemeToggle";
+import { Button } from "@/components/ui/button";
 
 const NAV_LINKS = [
   { href: "/#workspace", label: "Workspace" },
@@ -53,31 +54,35 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={openTerminal}
             aria-label="Open interactive terminal"
-            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-ctp-mantle px-2.5 py-1.5 font-mono text-xs text-ctp-teal transition-colors hover:border-ctp-teal/70 sm:px-3 sm:py-1"
+            className="h-auto rounded-full border-border bg-ctp-mantle px-2.5 py-1.5 font-mono text-xs text-ctp-teal hover:border-ctp-teal/70 hover:bg-ctp-mantle hover:text-ctp-teal dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle sm:px-3 sm:py-1"
           >
             <Terminal className="size-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Terminal</span>
-          </button>
+          </Button>
 
           <ThemeToggle />
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="icon"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-ctp-mantle text-ctp-text lg:hidden"
+            className="border-border bg-ctp-mantle text-ctp-text hover:bg-ctp-mantle dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle lg:hidden"
           >
             {mobileOpen ? (
               <X className="size-4" aria-hidden="true" />
             ) : (
               <Menu className="size-4" aria-hidden="true" />
             )}
-          </button>
+          </Button>
         </div>
       </nav>
 

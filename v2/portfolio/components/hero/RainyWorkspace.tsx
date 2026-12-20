@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowDown, Terminal } from "lucide-react";
 import { motion } from "motion/react";
 import { IDENTITY } from "@/lib/portfolio-data";
@@ -57,7 +58,7 @@ export default function RainyWorkspace({
                 Enter Terminal
               </Button>
               <Button asChild variant="outline" size="lg">
-                <a href="#progression">Explore Skills</a>
+                <Link href="/#progression">Explore Skills</Link>
               </Button>
             </div>
           </motion.div>
@@ -66,13 +67,13 @@ export default function RainyWorkspace({
 
       {/* Scroll Indicator */}
       <div className="mt-6 flex justify-center lg:absolute lg:inset-x-0 lg:bottom-5 lg:mt-0">
-        <a
-          href="#progression"
+        <Link
+          href="/#progression"
           className="inline-flex items-center gap-2 rounded-full bg-ctp-mantle/80 px-4 py-1.5 font-mono text-xs text-ctp-subtext0 backdrop-blur-sm transition-colors hover:text-ctp-teal"
         >
           <span>scroll to explore</span>
           <ArrowDown className="size-3.5" aria-hidden="true" />
-        </a>
+        </Link>
       </div>
     </section>
   );
