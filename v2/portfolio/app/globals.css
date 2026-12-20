@@ -60,29 +60,29 @@
 
 /* Catppuccin Latte (soft overcast daylight workspace) */
 :root {
-  --ctp-crust: #dce0e8;
-  --ctp-mantle: #e6e9ef;
+  --ctp-crust: #e4e8f0;
+  --ctp-mantle: #f9fafc;
   --ctp-base: #eff1f5;
-  --ctp-surface0: #ccd0da;
-  --ctp-surface1: #bcc0cc;
-  --ctp-surface2: #acb0be;
-  --ctp-overlay0: #9ca0b0;
-  --ctp-overlay1: #8c8fa1;
-  --ctp-overlay2: #7c7f93;
-  --ctp-subtext0: #6c6f85;
-  --ctp-subtext1: #5c5f77;
-  --ctp-text: #4c4f69;
+  --ctp-surface0: #e3e7ef;
+  --ctp-surface1: #cfd5e1;
+  --ctp-surface2: #b4bccb;
+  --ctp-overlay0: #6e738d;
+  --ctp-overlay1: #626780;
+  --ctp-overlay2: #575b73;
+  --ctp-subtext0: #585b75;
+  --ctp-subtext1: #494c65;
+  --ctp-text: #35384e;
   --ctp-rosewater: #dc8a78;
-  --ctp-peach: #fe640b;
-  --ctp-yellow: #df8e1d;
-  --ctp-green: #40a02b;
-  --ctp-teal: #179299;
+  --ctp-peach: #c74905;
+  --ctp-yellow: #9f5f04;
+  --ctp-green: #2d7b1d;
+  --ctp-teal: #0f737b;
   --ctp-sky: #04a5e5;
   --ctp-sapphire: #209fb5;
-  --ctp-blue: #1e66f5;
+  --ctp-blue: #1958d6;
   --ctp-lavender: #7287fd;
-  --ctp-mauve: #8839ef;
-  --ctp-red: #d20f39;
+  --ctp-mauve: #772ce0;
+  --ctp-red: #be0d33;
 
   --radius: 0.75rem;
   --background: var(--ctp-base);
@@ -100,7 +100,7 @@
   --accent: var(--ctp-teal);
   --accent-foreground: #eff1f5;
   --destructive: var(--ctp-red);
-  --border: color-mix(in srgb, var(--ctp-surface2) 55%, transparent);
+  --border: color-mix(in srgb, var(--ctp-surface2) 75%, transparent);
   --input: var(--ctp-surface1);
   --ring: var(--ctp-mauve);
 

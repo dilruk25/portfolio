@@ -32,7 +32,7 @@ export default function SkillNode({
           : connected
             ? "border-ctp-teal/70 bg-ctp-mantle text-ctp-text"
             : "border-border bg-ctp-base/75 text-ctp-subtext1 hover:border-ctp-surface2 hover:text-ctp-text",
-        dimmed && "opacity-45 hover:opacity-90"
+        dimmed && "opacity-70 hover:opacity-95 dark:opacity-45 dark:hover:opacity-90"
       )}
       style={
         selected
