@@ -153,19 +153,23 @@ test.describe("Portfolio UI integration", () => {
 
     await page.goto("/");
     const cursor = page.getByTestId("slash-cursor");
+    const trail = page.getByTestId("slash-cursor-trail");
     await expect(cursor).toBeAttached();
+    await expect(trail).toHaveAttribute("aria-hidden", "true");
 
     const terminalBtn = page.getByRole("button", { name: "Enter Terminal" });
     const box = await terminalBtn.boundingBox();
     expect(box).not.toBeNull();
     if (box) {
-      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 6 });
       await expect(cursor.locator("span")).toHaveClass(/animate-slash-shake/);
+      await expect(trail).toHaveCSS("opacity", "1");
     }
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.reload();
     await expect(page.getByTestId("slash-cursor")).toHaveCount(0);
+    await expect(page.getByTestId("slash-cursor-trail")).toHaveCount(0);
   });
 
   test("maintains zero horizontal overflow at 320px, zero top gap on tall 338x1180, and supports mobile drawer", async ({

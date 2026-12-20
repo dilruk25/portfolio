@@ -108,6 +108,12 @@
   --workspace-sky-bottom: #e2e8f0;
   --workspace-lamp-glow: rgba(223, 142, 29, 0.16);
   --workspace-screen-glow: rgba(23, 146, 153, 0.18);
+  --cursor-glow: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ctp-mauve) 10%, transparent) 0%,
+    color-mix(in srgb, var(--ctp-teal) 5%, transparent) 45%,
+    transparent 74%
+  );
 }
 
 /* Catppuccin Mocha (cozy rainy-night workspace) */
@@ -159,6 +165,12 @@
   --workspace-sky-bottom: #181a2c;
   --workspace-lamp-glow: rgba(249, 226, 175, 0.2);
   --workspace-screen-glow: rgba(148, 226, 213, 0.24);
+  --cursor-glow: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--ctp-mauve) 15%, transparent) 0%,
+    color-mix(in srgb, var(--ctp-teal) 7%, transparent) 45%,
+    transparent 74%
+  );
 }
 
 @layer base {
