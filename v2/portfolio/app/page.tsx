@@ -23,9 +23,7 @@ const MARGIN_RAIN = [
 
 export default function HomePage() {
   const [terminalOpen, setTerminalOpen] = React.useState(false);
-  const [activeCategory, setActiveCategory] = React.useState<
-    SkillCategoryId | "all"
-  >("all");
+  const [activeCategory, setActiveCategory] = React.useState<SkillCategoryId | "all">("all");
   const [selectedSkillId, setSelectedSkillId] = React.useState("java");
   const contentRef = React.useRef<HTMLDivElement>(null);
 
@@ -54,17 +52,11 @@ export default function HomePage() {
     <>
       <RainyWorkspace onOpenTerminal={() => setTerminalOpen(true)} />
 
-      <TerminalWindow
-        open={terminalOpen}
-        onClose={() => setTerminalOpen(false)}
-      />
+      <TerminalWindow open={terminalOpen} onClose={() => setTerminalOpen(false)} />
 
       <div ref={contentRef} className="editorial-canvas relative">
         {/* Tactile film grain, architectural frame rails, and scroll-linked rail */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-x-clip"
-        >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-x-clip">
           <div className="sticky top-14 h-[calc(100vh-3.5rem)] w-full overflow-hidden">
             <div className="editorial-grain absolute inset-0" />
 

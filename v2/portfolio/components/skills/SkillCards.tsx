@@ -2,20 +2,8 @@
 
 import Link from "next/link";
 import { motion } from "motion/react";
-import {
-  ArrowUpRight,
-  BrainCircuit,
-  Database,
-  Layers,
-  Radio,
-  Server,
-  Wrench,
-} from "lucide-react";
-import {
-  SKILL_CATEGORIES,
-  SKILLS,
-  type SkillCategoryId,
-} from "@/lib/portfolio-data";
+import { ArrowUpRight, BrainCircuit, Database, Layers, Radio, Server, Wrench } from "lucide-react";
+import { SKILL_CATEGORIES, SKILLS, type SkillCategoryId } from "@/lib/portfolio-data";
 
 const CATEGORY_ICON: Record<SkillCategoryId, typeof Server> = {
   backend: Server,
@@ -32,21 +20,16 @@ interface SkillCardsProps {
 
 export default function SkillCards({ onInspectCategory }: SkillCardsProps) {
   return (
-    <section
-      id="skills"
-      className="border-t border-border/60 py-12 md:py-24"
-    >
+    <section id="skills" className="border-t border-border/60 py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
-          <p className="font-mono text-xs text-ctp-teal uppercase">
-            Technical Stack
-          </p>
+          <p className="font-mono text-xs text-ctp-teal uppercase">Technical Stack</p>
           <h2 className="text-2xl font-bold tracking-tight text-ctp-text sm:text-3xl">
             Categorized Engineering Capabilities
           </h2>
           <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
-            Scroll through each discipline or jump straight back into the
-            interactive skill tree to see how technologies relate.
+            Scroll through each discipline or jump straight back into the interactive skill tree to
+            see how technologies relate.
           </p>
         </div>
 
@@ -79,9 +62,7 @@ export default function SkillCards({ onInspectCategory }: SkillCardsProps) {
                   </div>
 
                   <div>
-                    <h3 className="text-lg font-semibold text-ctp-text">
-                      {category.label}
-                    </h3>
+                    <h3 className="text-lg font-semibold text-ctp-text">{category.label}</h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-ctp-subtext1">
                       {category.description}
                     </p>

@@ -54,9 +54,7 @@ export default function SlashCursor() {
     let activeTarget: Element | null = null;
 
     const setInteractiveState = (isInteractive: boolean) => {
-      glyph.style.color = isInteractive
-        ? "var(--ctp-teal)"
-        : "var(--ctp-mauve)";
+      glyph.style.color = isInteractive ? "var(--ctp-teal)" : "var(--ctp-mauve)";
       if (isInteractive) {
         glyph.classList.remove("animate-slash-shake");
         // Force reflow so the brief shake replays cleanly on a new target.
@@ -80,10 +78,7 @@ export default function SlashCursor() {
     };
 
     const onPointerOver = (e: PointerEvent) => {
-      const target =
-        e.target instanceof Element
-          ? e.target.closest(INTERACTIVE_SELECTOR)
-          : null;
+      const target = e.target instanceof Element ? e.target.closest(INTERACTIVE_SELECTOR) : null;
       if (target && target !== activeTarget) {
         activeTarget = target;
         setInteractiveState(true);

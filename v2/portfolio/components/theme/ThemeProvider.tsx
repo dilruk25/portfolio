@@ -75,11 +75,7 @@ interface ThemeContextValue {
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const snapshot = React.useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
+  const snapshot = React.useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [mode, resolvedTheme] = snapshot.split(":") as [ThemeMode, ResolvedTheme];
 
   React.useEffect(() => {

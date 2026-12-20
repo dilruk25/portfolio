@@ -1,0 +1,10 @@
+.next
+out
+build
+node_modules
+coverage
+test-results
+playwright-report
+blob-report
+next-env.d.ts
+package-lock.json

@@ -90,27 +90,15 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
         <defs>
           <mask id="latte-window-mask">
             <rect width="1920" height="1080" fill="black" />
-            <polygon
-              points="1052,0 1920,0 1920,712 1052,678"
-              fill="white"
-            />
+            <polygon points="1052,0 1920,0 1920,712 1052,678" fill="white" />
             {/* Window mullions */}
             <rect x="1246" y="0" width="44" height="720" fill="black" />
             <rect x="1536" y="0" width="32" height="720" fill="black" />
             <rect x="1806" y="0" width="28" height="720" fill="black" />
             {/* Foreground monitor, lamp, and developer */}
-            <polygon
-              points="1040,384 1252,400 1252,740 1040,740"
-              fill="black"
-            />
-            <polygon
-              points="1246,428 1435,428 1435,740 1246,740"
-              fill="black"
-            />
-            <polygon
-              points="1492,330 1920,330 1920,740 1492,740"
-              fill="black"
-            />
+            <polygon points="1040,384 1252,400 1252,740 1040,740" fill="black" />
+            <polygon points="1246,428 1435,428 1435,740 1246,740" fill="black" />
+            <polygon points="1492,330 1920,330 1920,740 1492,740" fill="black" />
           </mask>
         </defs>
         <g mask="url(#latte-window-mask)">
@@ -128,21 +116,12 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
         <defs>
           <mask id="mocha-window-mask">
             <rect width="1920" height="1080" fill="black" />
-            <polygon
-              points="1080,0 1920,0 1920,715 1080,676"
-              fill="white"
-            />
+            <polygon points="1080,0 1920,0 1920,715 1080,676" fill="white" />
             {/* Window divider mullion */}
             <rect x="1248" y="0" width="60" height="710" fill="black" />
             {/* Foreground developer head, desk lamp, and monitor */}
-            <polygon
-              points="1040,250 1205,250 1372,330 1372,710 1040,710"
-              fill="black"
-            />
-            <polygon
-              points="1356,374 1816,364 1816,740 1356,740"
-              fill="black"
-            />
+            <polygon points="1040,250 1205,250 1372,330 1372,710 1040,710" fill="black" />
+            <polygon points="1356,374 1816,364 1816,740 1356,740" fill="black" />
           </mask>
         </defs>
         <g mask="url(#mocha-window-mask)">
@@ -179,7 +158,7 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
       {/* Blinking terminal cursor glow on screen */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-[66.2%] left-[49.7%] h-[1.6%] w-[0.5%] -rotate-2 bg-ctp-teal animate-code-cursor dark:top-[57.8%] dark:left-[79.2%] dark:rotate-0"
+        className="animate-code-cursor pointer-events-none absolute top-[66.2%] left-[49.7%] h-[1.6%] w-[0.5%] -rotate-2 bg-ctp-teal dark:top-[57.8%] dark:left-[79.2%] dark:rotate-0"
       />
 
       {/* Seamless edge fades so scene blends borderlessly into background */}
@@ -189,11 +168,11 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-ctp-base via-ctp-base/80 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[44%] bg-gradient-to-r from-ctp-base via-ctp-base/80 to-transparent lg:block"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden xl:block absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-ctp-base to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-ctp-base to-transparent xl:block"
       />
 
       {/* Interactive Monitor Hotspot (coords tuned per theme illustration) */}

@@ -6,10 +6,7 @@ import { EXPERIENCE } from "@/lib/portfolio-data";
 
 export default function ExperienceTimeline() {
   return (
-    <section
-      id="experience"
-      className="border-t border-border/60 py-12 md:py-24"
-    >
+    <section id="experience" className="border-t border-border/60 py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
           <p className="inline-flex items-center gap-2 font-mono text-xs text-ctp-mauve uppercase">
@@ -20,8 +17,8 @@ export default function ExperienceTimeline() {
             Engineering Experience
           </h2>
           <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
-            Backend engineering work centered on Java, Spring Boot services, and
-            clean API boundaries.
+            Backend engineering work centered on Java, Spring Boot services, and clean API
+            boundaries.
           </p>
         </div>
 
@@ -36,18 +33,14 @@ export default function ExperienceTimeline() {
               className="relative min-w-0 rounded-2xl border border-border bg-ctp-mantle/90 p-4 sm:p-7"
             >
               <span
-                className="absolute -left-[23px] top-6 size-3.5 rounded-full border-2 border-ctp-base bg-ctp-mauve sm:-left-[41px] sm:top-7"
+                className="absolute top-6 -left-[23px] size-3.5 rounded-full border-2 border-ctp-base bg-ctp-mauve sm:top-7 sm:-left-[41px]"
                 aria-hidden="true"
               />
 
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="text-xl font-semibold text-ctp-text">
-                    {item.company}
-                  </h3>
-                  <p className="mt-0.5 font-mono text-sm text-ctp-teal">
-                    {item.title}
-                  </p>
+                  <h3 className="text-xl font-semibold text-ctp-text">{item.company}</h3>
+                  <p className="mt-0.5 font-mono text-sm text-ctp-teal">{item.title}</p>
                 </div>
                 {item.period && (
                   <span className="rounded-full border border-ctp-teal/35 bg-ctp-teal/10 px-3 py-1 font-mono text-xs text-ctp-teal">

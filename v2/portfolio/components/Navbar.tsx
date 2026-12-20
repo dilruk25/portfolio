@@ -60,7 +60,7 @@ export default function Navbar() {
             size="sm"
             onClick={openTerminal}
             aria-label="Open interactive terminal"
-            className="h-auto rounded-full border-border bg-ctp-mantle px-2.5 py-1.5 font-mono text-xs text-ctp-teal hover:border-ctp-teal/70 hover:bg-ctp-mantle hover:text-ctp-teal dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle sm:px-3 sm:py-1"
+            className="h-auto rounded-full border-border bg-ctp-mantle px-2.5 py-1.5 font-mono text-xs text-ctp-teal hover:border-ctp-teal/70 hover:bg-ctp-mantle hover:text-ctp-teal sm:px-3 sm:py-1 dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle"
           >
             <Terminal className="size-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Terminal</span>
@@ -75,7 +75,7 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="border-border bg-ctp-mantle text-ctp-text hover:bg-ctp-mantle dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle lg:hidden"
+            className="border-border bg-ctp-mantle text-ctp-text hover:bg-ctp-mantle lg:hidden dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle"
           >
             {mobileOpen ? (
               <X className="size-4" aria-hidden="true" />

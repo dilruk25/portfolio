@@ -6,19 +6,14 @@ import { EDUCATION } from "@/lib/portfolio-data";
 
 export default function EducationTimeline() {
   return (
-    <section
-      id="education"
-      className="border-t border-border/60 py-12 md:py-24"
-    >
+    <section id="education" className="border-t border-border/60 py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
           <p className="inline-flex items-center gap-2 font-mono text-xs text-ctp-teal uppercase">
             <GraduationCap className="size-3.5" aria-hidden="true" />
             Academic Background
           </p>
-          <h2 className="text-2xl font-bold tracking-tight text-ctp-text sm:text-3xl">
-            Education
-          </h2>
+          <h2 className="text-2xl font-bold tracking-tight text-ctp-text sm:text-3xl">Education</h2>
         </div>
 
         <div className="mt-10 space-y-6 border-l-2 border-ctp-surface1 pl-4 sm:pl-8">
@@ -32,23 +27,17 @@ export default function EducationTimeline() {
               className="relative min-w-0 rounded-2xl border border-border bg-ctp-mantle/90 p-4 sm:p-7"
             >
               <span
-                className="absolute -left-[23px] top-6 size-3.5 rounded-full border-2 border-ctp-base bg-ctp-teal sm:-left-[41px] sm:top-7"
+                className="absolute top-6 -left-[23px] size-3.5 rounded-full border-2 border-ctp-base bg-ctp-teal sm:top-7 sm:-left-[41px]"
                 aria-hidden="true"
               />
 
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="text-xl font-semibold text-ctp-text">
-                    {edu.institution}
-                  </h3>
+                  <h3 className="text-xl font-semibold text-ctp-text">{edu.institution}</h3>
                   {edu.affiliation && (
-                    <p className="mt-0.5 text-sm text-ctp-subtext0">
-                      {edu.affiliation}
-                    </p>
+                    <p className="mt-0.5 text-sm text-ctp-subtext0">{edu.affiliation}</p>
                   )}
-                  <p className="mt-1 font-mono text-sm text-ctp-mauve">
-                    {edu.programme}
-                  </p>
+                  <p className="mt-1 font-mono text-sm text-ctp-mauve">{edu.programme}</p>
                 </div>
                 {edu.period && (
                   <span className="rounded-full border border-border bg-ctp-base px-3 py-1 font-mono text-xs text-ctp-subtext1">

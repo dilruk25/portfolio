@@ -1,17 +1,11 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Portfolio UI integration", () => {
-  test("renders all 8 portfolio sections and verified content", async ({
-    page,
-  }) => {
+  test("renders all 8 portfolio sections and verified content", async ({ page }) => {
     await page.goto("/");
 
-    await expect(
-      page.getByRole("link", { name: "d8l25 home" })
-    ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "DILRUK JAYASINGHE" })
-    ).toBeVisible();
+    await expect(page.getByRole("link", { name: "d8l25 home" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "DILRUK JAYASINGHE" })).toBeVisible();
     await expect(page.getByText("Full-stack curious")).toBeVisible();
 
     await expect(page.locator("#workspace")).toBeVisible();
@@ -23,37 +17,23 @@ test.describe("Portfolio UI integration", () => {
     await expect(page.locator("#contact")).toBeVisible();
 
     await expect(page.getByText("Circles.Life").first()).toBeVisible();
-    await expect(
-      page.getByText("Informatics Institute of Technology (IIT)")
-    ).toBeVisible();
+    await expect(page.getByText("Informatics Institute of Technology (IIT)")).toBeVisible();
     await expect(page.getByText("Mahinda College")).toBeVisible();
 
-    for (const label of [
-      "GitHub",
-      "LinkedIn",
-      "Email",
-      "LeetCode",
-      "Stack Overflow",
-    ]) {
+    for (const label of ["GitHub", "LinkedIn", "Email", "LeetCode", "Stack Overflow"]) {
       await expect(
         page.locator("#contact").getByRole("link", { name: new RegExp(label) })
       ).toBeVisible();
     }
-    await expect(
-      page.getByText("Let's build something meaningful.")
-    ).toBeVisible();
+    await expect(page.getByText("Let's build something meaningful.")).toBeVisible();
   });
 
-  test("toggles Catppuccin Latte and Mocha themes and persists across reload", async ({
-    page,
-  }) => {
+  test("toggles Catppuccin Latte and Mocha themes and persists across reload", async ({ page }) => {
     await page.goto("/");
 
     await page.getByRole("button", { name: "Use Latte theme" }).click();
     await expect(page.locator("html")).not.toHaveClass(/dark/);
-    const latteBg = await page.evaluate(
-      () => getComputedStyle(document.body).backgroundColor
-    );
+    const latteBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     expect(latteBg).toBe("rgb(239, 241, 245)");
 
     await page.reload();
@@ -61,9 +41,7 @@ test.describe("Portfolio UI integration", () => {
 
     await page.getByRole("button", { name: "Use Mocha theme" }).click();
     await expect(page.locator("html")).toHaveClass(/dark/);
-    const mochaBg = await page.evaluate(
-      () => getComputedStyle(document.body).backgroundColor
-    );
+    const mochaBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     expect(mochaBg).toBe("rgb(30, 30, 46)");
 
     await page.reload();
@@ -75,9 +53,7 @@ test.describe("Portfolio UI integration", () => {
   }) => {
     await page.goto("/");
 
-    await page
-      .getByRole("button", { name: "Open interactive workspace terminal" })
-      .click();
+    await page.getByRole("button", { name: "Open interactive workspace terminal" }).click();
 
     const dialog = page.getByRole("dialog", {
       name: "Interactive developer workspace terminal",
@@ -90,9 +66,7 @@ test.describe("Portfolio UI integration", () => {
     await expect(input).toHaveValue("music");
     await input.press("Enter");
 
-    await expect(
-      dialog.getByText("Now vibing to: EDM / Dance / Trance / Pop")
-    ).toBeVisible();
+    await expect(dialog.getByText("Now vibing to: EDM / Dance / Trance / Pop")).toBeVisible();
 
     await input.fill("secret");
     await input.press("Enter");
@@ -110,96 +84,65 @@ test.describe("Portfolio UI integration", () => {
     await expect(dialog.getByText(/Mahinda College/)).toBeVisible();
 
     await dialog.getByRole("button", { name: "clear", exact: true }).click();
-    await expect(
-      dialog.getByText("// Hidden workspace note")
-    ).not.toBeVisible();
+    await expect(dialog.getByText("// Hidden workspace note")).not.toBeVisible();
 
     await page.keyboard.press("Escape");
     await expect(dialog).not.toBeVisible();
   });
 
-  test("interacts with SkillTree nodes, filters, and jumps from SkillCards", async ({
-    page,
-  }) => {
+  test("interacts with SkillTree nodes, filters, and jumps from SkillCards", async ({ page }) => {
     await page.goto("/");
 
     const inspector = page.getByRole("complementary", {
       name: "Selected technology details",
     });
-    await expect(
-      inspector.getByRole("heading", { name: "Java" })
-    ).toBeVisible();
+    await expect(inspector.getByRole("heading", { name: "Java" })).toBeVisible();
 
     await page.getByRole("tab", { name: "AI & ML" }).click();
-    await expect(
-      inspector.getByRole("heading", { name: "Python" })
-    ).toBeVisible();
+    await expect(inspector.getByRole("heading", { name: "Python" })).toBeVisible();
 
     await page
       .locator("#progression")
       .getByRole("button", { name: /Jupyter Notebook/ })
       .first()
       .click();
-    await expect(
-      inspector.getByRole("heading", { name: "Jupyter Notebook" })
-    ).toBeVisible();
+    await expect(inspector.getByRole("heading", { name: "Jupyter Notebook" })).toBeVisible();
 
     // Jump via connected technology pill inside SkillTimeline inspector.
-    await inspector
-      .getByRole("button", { name: "Reinforcement Learning", exact: true })
-      .click();
-    await expect(
-      inspector.getByRole("heading", { name: "Reinforcement Learning" })
-    ).toBeVisible();
+    await inspector.getByRole("button", { name: "Reinforcement Learning", exact: true }).click();
+    await expect(inspector.getByRole("heading", { name: "Reinforcement Learning" })).toBeVisible();
 
     // Jump from SkillCards back into SkillTree.
     await page.getByRole("tab", { name: "All Paths" }).click();
     const databasesCard = page
       .locator("#skills article")
       .filter({ hasText: "Databases & Caching" });
-    await databasesCard
-      .getByRole("link", { name: /Explore in skill progression/ })
-      .click();
+    await databasesCard.getByRole("link", { name: /Explore in skill progression/ }).click();
 
-    await expect(
-      page.getByRole("tab", { name: "Databases" })
-    ).toHaveAttribute("aria-selected", "true");
-    await expect(
-      inspector.getByRole("heading", { name: "MySQL" })
-    ).toBeVisible();
+    await expect(page.getByRole("tab", { name: "Databases" })).toHaveAttribute(
+      "aria-selected",
+      "true"
+    );
+    await expect(inspector.getByRole("heading", { name: "MySQL" })).toBeVisible();
   });
 
   test("filters projects by scope and toggles highlights", async ({ page }) => {
     await page.goto("/");
 
     const projectsSection = page.locator("#projects");
-    await projectsSection
-      .getByRole("button", { name: "Personal", exact: true })
-      .click();
+    await projectsSection.getByRole("button", { name: "Personal", exact: true }).click();
 
-    await expect(
-      projectsSection.getByRole("heading", { name: "CommunityCare" })
-    ).toBeVisible();
-    await expect(
-      projectsSection.getByRole("heading", { name: "Occacia" })
-    ).not.toBeVisible();
+    await expect(projectsSection.getByRole("heading", { name: "CommunityCare" })).toBeVisible();
+    await expect(projectsSection.getByRole("heading", { name: "Occacia" })).not.toBeVisible();
 
-    const communityCard = projectsSection
-      .locator("article")
-      .filter({ hasText: "CommunityCare" });
+    const communityCard = projectsSection.locator("article").filter({ hasText: "CommunityCare" });
     const toggle = communityCard.getByRole("button", { name: "Highlights" });
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(
-      communityCard.getByText(/shipped the app in one day/i)
-    ).toBeVisible();
+    await expect(communityCard.getByText(/shipped the app in one day/i)).toBeVisible();
 
-    await projectsSection
-      .getByRole("button", { name: "All", exact: true })
-      .click();
-    await expect(
-      projectsSection.getByRole("heading", { name: "Occacia" })
-    ).toBeVisible();
+    await projectsSection.getByRole("button", { name: "All", exact: true }).click();
+    await expect(projectsSection.getByRole("heading", { name: "Occacia" })).toBeVisible();
   });
 
   test("shows shaking slash cursor only on fine-pointer desktop without reduced motion", async ({
@@ -238,10 +181,7 @@ test.describe("Portfolio UI integration", () => {
       const header = document.querySelector("header");
       const heroImg = document.querySelector("#workspace img");
       if (!header || !heroImg) return 999;
-      return (
-        heroImg.getBoundingClientRect().top -
-        header.getBoundingClientRect().bottom
-      );
+      return heroImg.getBoundingClientRect().top - header.getBoundingClientRect().bottom;
     });
     expect(gap).toBeLessThanOrEqual(2);
 
@@ -252,24 +192,22 @@ test.describe("Portfolio UI integration", () => {
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
     }));
-    expect(scrollMetrics.scrollWidth).toBeLessThanOrEqual(
-      scrollMetrics.innerWidth
-    );
+    expect(scrollMetrics.scrollWidth).toBeLessThanOrEqual(scrollMetrics.innerWidth);
 
     const menuBtn = page.getByRole("button", { name: "Open navigation menu" });
     await menuBtn.click();
-    await expect(
-      page.getByRole("button", { name: "Close navigation menu" })
-    ).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByRole("button", { name: "Close navigation menu" })).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
     await page.getByRole("link", { name: "Projects" }).click();
-    await expect(
-      page.getByRole("button", { name: "Open navigation menu" })
-    ).toHaveAttribute("aria-expanded", "false");
+    await expect(page.getByRole("button", { name: "Open navigation menu" })).toHaveAttribute(
+      "aria-expanded",
+      "false"
+    );
 
     // Open terminal on 320px and verify no horizontal overflow inside dialog.
-    await page
-      .getByRole("button", { name: "Open interactive terminal" })
-      .click();
+    await page.getByRole("button", { name: "Open interactive terminal" }).click();
     const dialog = page.getByRole("dialog", {
       name: "Interactive developer workspace terminal",
     });
@@ -280,9 +218,7 @@ test.describe("Portfolio UI integration", () => {
       scrollWidth: el.scrollWidth,
       clientWidth: el.clientWidth,
     }));
-    expect(dialogMetrics.scrollWidth).toBeLessThanOrEqual(
-      dialogMetrics.clientWidth
-    );
+    expect(dialogMetrics.scrollWidth).toBeLessThanOrEqual(dialogMetrics.clientWidth);
   });
 
   test("maintains zero overflow, zero top gap, and clear monitor across all 7 resolutions", async ({
@@ -308,16 +244,12 @@ test.describe("Portfolio UI integration", () => {
       await page.setViewportSize(vp);
       const metrics = await page.evaluate(() => {
         const header = document.querySelector("header")?.getBoundingClientRect();
-        const img = document
-          .querySelector("#workspace img")
-          ?.getBoundingClientRect();
+        const img = document.querySelector("#workspace img")?.getBoundingClientRect();
         const heroText = document
           .querySelector("#workspace h1")
           ?.parentElement?.parentElement?.getBoundingClientRect();
         const monitor = document
-          .querySelector(
-            '#workspace button[aria-label="Open interactive workspace terminal"]'
-          )
+          .querySelector('#workspace button[aria-label="Open interactive workspace terminal"]')
           ?.getBoundingClientRect();
         const scrollCue = document
           .querySelector('#workspace > div:last-child a[href$="#progression"]')
@@ -326,22 +258,18 @@ test.describe("Portfolio UI integration", () => {
         return {
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
-          topGap:
-            header && img ? Math.round(img.top - header.bottom) : 999,
+          topGap: header && img ? Math.round(img.top - header.bottom) : 999,
           scrollCueBottom: scrollCue ? Math.round(scrollCue.bottom) : 9999,
           heroTextRight: heroText ? Math.round(heroText.right) : 0,
           monitorLeft: monitor ? Math.round(monitor.left) : 0,
         };
       });
 
-      expect(metrics.scrollWidth, `${vp.width}px overflow`).toBeLessThanOrEqual(
-        metrics.innerWidth
-      );
+      expect(metrics.scrollWidth, `${vp.width}px overflow`).toBeLessThanOrEqual(metrics.innerWidth);
       expect(metrics.topGap, `${vp.width}px top gap`).toBeLessThanOrEqual(2);
-      expect(
-        metrics.scrollCueBottom,
-        `${vp.width}px scroll cue below fold`
-      ).toBeLessThanOrEqual(vp.height);
+      expect(metrics.scrollCueBottom, `${vp.width}px scroll cue below fold`).toBeLessThanOrEqual(
+        vp.height
+      );
 
       if (vp.width >= 1024) {
         expect(
@@ -365,10 +293,7 @@ test.describe("Portfolio UI integration", () => {
       .click();
     await page.waitForURL(/#skills$/);
 
-    await page
-      .getByRole("contentinfo")
-      .getByRole("link", { name: "Back to workspace" })
-      .click();
+    await page.getByRole("contentinfo").getByRole("link", { name: "Back to workspace" }).click();
     await page.waitForURL(/#workspace$/);
   });
 

@@ -12,13 +12,9 @@ import {
 describe("portfolio-data integrity", () => {
   it("exposes expected identity handle and verified education institutions", () => {
     expect(IDENTITY.shortHandle).toBe("d8l25");
+    expect(EDUCATION.some((edu) => edu.institution.includes("Mahinda College"))).toBe(true);
     expect(
-      EDUCATION.some((edu) => edu.institution.includes("Mahinda College"))
-    ).toBe(true);
-    expect(
-      EDUCATION.some((edu) =>
-        edu.institution.includes("Informatics Institute of Technology")
-      )
+      EDUCATION.some((edu) => edu.institution.includes("Informatics Institute of Technology"))
     ).toBe(true);
   });
 
@@ -41,12 +37,8 @@ describe("portfolio-data integrity", () => {
     expect(communityCare?.technologies).toContain("Flutter");
 
     // TicketCorner and Life Below Water are private/404 on GitHub API, so omit broken URLs.
-    expect(
-      PROJECTS.find((p) => p.id === "ticketcorner")?.githubUrl
-    ).toBeUndefined();
-    expect(
-      PROJECTS.find((p) => p.id === "life-below-water")?.githubUrl
-    ).toBeUndefined();
+    expect(PROJECTS.find((p) => p.id === "ticketcorner")?.githubUrl).toBeUndefined();
+    expect(PROJECTS.find((p) => p.id === "life-below-water")?.githubUrl).toBeUndefined();
   });
 
   it("maintains valid skill graph cross-references and AI/ML nodes", () => {

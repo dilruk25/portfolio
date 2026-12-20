@@ -8,9 +8,7 @@ import {
   executeTerminalCommand,
   getMatchingCommands,
 } from "@/components/terminal/TerminalCommands";
-import TerminalOutput, {
-  type TerminalEntry,
-} from "@/components/terminal/TerminalOutput";
+import TerminalOutput, { type TerminalEntry } from "@/components/terminal/TerminalOutput";
 import { Button } from "@/components/ui/button";
 
 interface TerminalWindowProps {
@@ -91,10 +89,7 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
       }
 
       const id = nextIdRef.current++;
-      setEntries((prev) => [
-        ...prev,
-        { id, promptCommand: trimmed, lines: result.lines },
-      ]);
+      setEntries((prev) => [...prev, { id, promptCommand: trimmed, lines: result.lines }]);
     },
     [onClose]
   );
@@ -112,8 +107,7 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
     if (e.key === "ArrowUp") {
       e.preventDefault();
       if (history.length === 0) return;
-      const nextIdx =
-        historyIdx === -1 ? history.length - 1 : Math.max(0, historyIdx - 1);
+      const nextIdx = historyIdx === -1 ? history.length - 1 : Math.max(0, historyIdx - 1);
       setHistoryIdx(nextIdx);
       setInput(history[nextIdx] ?? "");
       return;
@@ -192,7 +186,7 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
                   variant="outline"
                   size="xs"
                   onClick={() => runCommand(cmd)}
-                  className="h-auto shrink-0 rounded-md border-border bg-ctp-mantle px-2.5 py-1 font-mono text-xs text-ctp-subtext1 hover:border-ctp-teal/70 hover:bg-ctp-mantle hover:text-ctp-teal focus-visible:outline-2 focus-visible:outline-ctp-mauve dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle sm:py-0.5"
+                  className="h-auto shrink-0 rounded-md border-border bg-ctp-mantle px-2.5 py-1 font-mono text-xs text-ctp-subtext1 hover:border-ctp-teal/70 hover:bg-ctp-mantle hover:text-ctp-teal focus-visible:outline-2 focus-visible:outline-ctp-mauve sm:py-0.5 dark:border-border dark:bg-ctp-mantle dark:hover:bg-ctp-mantle"
                 >
                   {cmd}
                 </Button>
@@ -217,10 +211,7 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
               className="border-t border-border bg-ctp-crust px-3 py-2.5 sm:px-6 sm:py-3"
             >
               <div className="flex items-center gap-2 font-mono text-xs sm:text-sm">
-                <label
-                  htmlFor="workspace-terminal-input"
-                  className="shrink-0 text-ctp-teal"
-                >
+                <label htmlFor="workspace-terminal-input" className="shrink-0 text-ctp-teal">
                   <span className="hidden sm:inline">dilruk@workspace:</span>~$
                 </label>
                 <input
@@ -245,11 +236,13 @@ export default function TerminalWindow({ open, onClose }: TerminalWindowProps) {
                   Run
                 </Button>
               </div>
-              {input.trim().length > 0 && matches.length > 0 && matches[0] !== input.trim().toLowerCase() && (
-                <p className="mt-1 font-mono text-[11px] text-ctp-subtext0">
-                  Tab suggestion: <span className="text-ctp-teal">{matches[0]}</span>
-                </p>
-              )}
+              {input.trim().length > 0 &&
+                matches.length > 0 &&
+                matches[0] !== input.trim().toLowerCase() && (
+                  <p className="mt-1 font-mono text-[11px] text-ctp-subtext0">
+                    Tab suggestion: <span className="text-ctp-teal">{matches[0]}</span>
+                  </p>
+                )}
             </form>
           </motion.div>
         </motion.div>

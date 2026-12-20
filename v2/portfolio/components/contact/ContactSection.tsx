@@ -32,8 +32,8 @@ export default function ContactSection() {
             Let&apos;s Connect
           </h2>
           <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
-            Open to conversations around backend engineering, distributed
-            systems, and thoughtful software craftsmanship.
+            Open to conversations around backend engineering, distributed systems, and thoughtful
+            software craftsmanship.
           </p>
         </div>
 
@@ -55,12 +55,8 @@ export default function ContactSection() {
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-ctp-text">
-                      {item.label}
-                    </p>
-                    <p className="truncate font-mono text-xs text-ctp-subtext0">
-                      {item.handle}
-                    </p>
+                    <p className="text-sm font-semibold text-ctp-text">{item.label}</p>
+                    <p className="truncate font-mono text-xs text-ctp-subtext0">{item.handle}</p>
                   </div>
                 </div>
                 <ExternalLink
@@ -76,7 +72,7 @@ export default function ContactSection() {
           <span className="text-ctp-teal">dilruk@portfolio:~$</span>{" "}
           <span className="text-ctp-text">Let&apos;s build something meaningful.</span>
           <span
-            className="ml-1.5 inline-block h-4 w-2 translate-y-0.5 bg-ctp-mauve align-baseline animate-code-cursor"
+            className="animate-code-cursor ml-1.5 inline-block h-4 w-2 translate-y-0.5 bg-ctp-mauve align-baseline"
             aria-hidden="true"
           />
         </div>

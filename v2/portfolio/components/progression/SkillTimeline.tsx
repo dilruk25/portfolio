@@ -21,27 +21,13 @@ interface SkillTimelineProps {
 }
 
 import { GitCommitHorizontal, Layers3, Link2 } from "lucide-react";
-import {
-  EXPERIENCE,
-  PROJECTS,
-  SKILL_CATEGORIES,
-  SKILLS,
-} from "@/lib/portfolio-data";
+import { EXPERIENCE, PROJECTS, SKILL_CATEGORIES, SKILLS } from "@/lib/portfolio-data";
 
-export default function SkillTimeline({
-  skill,
-  onSelectSkill,
-}: SkillTimelineProps) {
+export default function SkillTimeline({ skill, onSelectSkill }: SkillTimelineProps) {
   const category = SKILL_CATEGORIES.find((c) => c.id === skill.categoryId);
-  const relatedSkills = SKILLS.filter((item) =>
-    skill.relatedIds.includes(item.id)
-  );
-  const linkedProjects = PROJECTS.filter((project) =>
-    skill.linkedProjects.includes(project.id)
-  );
-  const linkedExperiences = EXPERIENCE.filter((exp) =>
-    skill.linkedExperience.includes(exp.id)
-  );
+  const relatedSkills = SKILLS.filter((item) => skill.relatedIds.includes(item.id));
+  const linkedProjects = PROJECTS.filter((project) => skill.linkedProjects.includes(project.id));
+  const linkedExperiences = EXPERIENCE.filter((exp) => skill.linkedExperience.includes(exp.id));
 
   return (
     <aside
@@ -50,12 +36,8 @@ export default function SkillTimeline({
     >
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-border/80 pb-4">
         <div>
-          <p className="font-mono text-xs text-ctp-subtext0">
-            {category?.label}
-          </p>
-          <h3 className="mt-0.5 text-xl font-semibold text-ctp-text">
-            {skill.name}
-          </h3>
+          <p className="font-mono text-xs text-ctp-subtext0">{category?.label}</p>
+          <h3 className="mt-0.5 text-xl font-semibold text-ctp-text">{skill.name}</h3>
         </div>
         <span
           className={cn(
@@ -66,21 +48,15 @@ export default function SkillTimeline({
           )}
         >
           <Layers3 className="size-3" aria-hidden="true" />
-          {skill.evidenceKind === "documented"
-            ? "Verified Stack"
-            : "Core Architecture"}
+          {skill.evidenceKind === "documented" ? "Verified Stack" : "Core Architecture"}
         </span>
       </div>
 
       <p className="text-sm leading-relaxed text-ctp-subtext1">{skill.summary}</p>
 
       <div className="rounded-xl border border-border/70 bg-ctp-base/75 p-3.5">
-        <p className="font-mono text-[11px] text-ctp-teal uppercase">
-          Engineering Role
-        </p>
-        <p className="mt-1 text-sm leading-relaxed text-ctp-subtext1">
-          {skill.focus}
-        </p>
+        <p className="font-mono text-[11px] text-ctp-teal uppercase">Engineering Role</p>
+        <p className="mt-1 text-sm leading-relaxed text-ctp-subtext1">{skill.focus}</p>
       </div>
 
       {relatedSkills.length > 0 && (
@@ -137,9 +113,7 @@ export default function SkillTimeline({
 
       {category && (
         <div className="rounded-xl border border-border/70 bg-ctp-base/70 p-3">
-          <p className="font-mono text-[11px] text-ctp-subtext0">
-            Progression path:
-          </p>
+          <p className="font-mono text-[11px] text-ctp-subtext0">Progression path:</p>
           <p className="mt-1 font-mono text-xs break-words text-ctp-text">
             {category.progressionPath.join(" → ")}
           </p>

@@ -2,22 +2,12 @@
 
 import * as React from "react";
 import { motion } from "motion/react";
-import {
-  ChevronDown,
-  ChevronUp,
-  ExternalLink,
-  FolderGit2,
-  GitBranch,
-} from "lucide-react";
+import { ChevronDown, ChevronUp, ExternalLink, FolderGit2, GitBranch } from "lucide-react";
 import { PROJECTS, type ProjectScope } from "@/lib/portfolio-data";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const SCOPE_OPTIONS: Array<"All" | ProjectScope> = [
-  "All",
-  "Personal",
-  "Academic",
-];
+const SCOPE_OPTIONS: Array<"All" | ProjectScope> = ["All", "Personal", "Academic"];
 
 const SCOPE_BADGE: Record<ProjectScope, string> = {
   Personal: "border-ctp-mauve/40 bg-ctp-mauve/10 text-ctp-mauve",
@@ -26,26 +16,16 @@ const SCOPE_BADGE: Record<ProjectScope, string> = {
 };
 
 export default function ProjectShowcase() {
-  const [scopeFilter, setScopeFilter] = React.useState<"All" | ProjectScope>(
-    "All"
-  );
-  const [expandedId, setExpandedId] = React.useState<string | null>(
-    "occacia"
-  );
+  const [scopeFilter, setScopeFilter] = React.useState<"All" | ProjectScope>("All");
+  const [expandedId, setExpandedId] = React.useState<string | null>("occacia");
 
   const visibleProjects = React.useMemo(
-    () =>
-      scopeFilter === "All"
-        ? PROJECTS
-        : PROJECTS.filter((p) => p.scope === scopeFilter),
+    () => (scopeFilter === "All" ? PROJECTS : PROJECTS.filter((p) => p.scope === scopeFilter)),
     [scopeFilter]
   );
 
   return (
-    <section
-      id="projects"
-      className="border-t border-border/60 py-12 md:py-24"
-    >
+    <section id="projects" className="border-t border-border/60 py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-2xl space-y-3">
@@ -158,9 +138,7 @@ export default function ProjectShowcase() {
                     type="button"
                     variant="ghost"
                     size="xs"
-                    onClick={() =>
-                      setExpandedId(expanded ? null : project.id)
-                    }
+                    onClick={() => setExpandedId(expanded ? null : project.id)}
                     aria-expanded={expanded}
                     className="h-auto px-0 font-mono text-xs text-ctp-subtext1 hover:bg-transparent hover:text-ctp-text dark:hover:bg-transparent"
                   >

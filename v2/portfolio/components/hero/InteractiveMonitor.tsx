@@ -8,10 +8,7 @@ interface InteractiveMonitorProps {
   className?: string;
 }
 
-export default function InteractiveMonitor({
-  onOpenTerminal,
-  className,
-}: InteractiveMonitorProps) {
+export default function InteractiveMonitor({ onOpenTerminal, className }: InteractiveMonitorProps) {
   return (
     <button
       type="button"
@@ -24,9 +21,7 @@ export default function InteractiveMonitor({
         className
       )}
     >
-      <span className="sr-only">
-        Click monitor to launch Dilruk&apos;s interactive terminal
-      </span>
+      <span className="sr-only">Click monitor to launch Dilruk&apos;s interactive terminal</span>
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -top-3.5 right-2 hidden items-center gap-1.5 rounded-full bg-ctp-crust/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ctp-teal opacity-85 shadow-sm backdrop-blur-sm transition-all duration-200 group-hover:-translate-y-0.5 group-hover:opacity-100 sm:inline-flex"

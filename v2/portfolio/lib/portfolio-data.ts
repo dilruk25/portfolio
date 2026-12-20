@@ -1,10 +1,5 @@
 export type SkillCategoryId =
-  | "backend"
-  | "databases"
-  | "messaging"
-  | "frontend"
-  | "devops"
-  | "ai-ml";
+  "backend" | "databases" | "messaging" | "frontend" | "devops" | "ai-ml";
 
 export type EvidenceKind = "documented" | "inferred";
 
@@ -75,8 +70,7 @@ export const IDENTITY = {
   name: "DILRUK JAYASINGHE",
   shortHandle: "d8l25",
   tagline: "Software Engineer | Backend-focused | Full-stack curious",
-  intro:
-    "Focused on backend architecture, reliable APIs, and thoughtful web craft.",
+  intro: "Focused on backend architecture, reliable APIs, and thoughtful web craft.",
   music: {
     genres: ["EDM", "Dance", "Trance", "Pop"],
     note: "Electronic rhythms and melodic energy keep long coding sessions focused, balanced like music and logic.",
@@ -96,13 +90,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     accentVar: "var(--ctp-mauve)",
     description:
       "Writing Java and Spring Boot services with clear API contracts, clean domain models, and modular boundaries.",
-    progressionPath: [
-      "Java",
-      "REST APIs",
-      "Spring Boot",
-      "Domain-Driven Design",
-      "Microservices",
-    ],
+    progressionPath: ["Java", "REST APIs", "Spring Boot", "Domain-Driven Design", "Microservices"],
   },
   {
     id: "databases",
@@ -120,11 +108,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     accentVar: "var(--ctp-peach)",
     description:
       "Moving background work and cross-service updates onto asynchronous queues and event streams with RabbitMQ and Apache Kafka.",
-    progressionPath: [
-      "RabbitMQ",
-      "Apache Kafka",
-      "Event-driven architecture",
-    ],
+    progressionPath: ["RabbitMQ", "Apache Kafka", "Event-driven architecture"],
   },
   {
     id: "frontend",
@@ -133,14 +117,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     accentVar: "var(--ctp-blue)",
     description:
       "Building clean, responsive interfaces with HTML, CSS, Tailwind CSS, JavaScript, TypeScript, and React.",
-    progressionPath: [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "TypeScript",
-      "Tailwind CSS",
-      "React",
-    ],
+    progressionPath: ["HTML", "CSS", "JavaScript", "TypeScript", "Tailwind CSS", "React"],
   },
   {
     id: "devops",
@@ -149,15 +126,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     accentVar: "var(--ctp-green)",
     description:
       "The tools I rely on every day: Git, Linux, Docker, GitLab CI/CD, Maven, Postman, and DataGrip.",
-    progressionPath: [
-      "Git",
-      "Linux",
-      "Maven",
-      "Postman",
-      "DataGrip",
-      "Docker",
-      "GitLab CI/CD",
-    ],
+    progressionPath: ["Git", "Linux", "Maven", "Postman", "DataGrip", "Docker", "GitLab CI/CD"],
   },
   {
     id: "ai-ml",
@@ -190,8 +159,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "REST APIs",
     categoryId: "backend",
     tier: 1,
-    summary:
-      "Designing clean HTTP endpoints, validation rules, and predictable JSON responses.",
+    summary: "Designing clean HTTP endpoints, validation rules, and predictable JSON responses.",
     focus: "How backend services talk to web and mobile clients cleanly.",
     evidenceKind: "documented",
     relatedIds: ["java", "spring-boot", "postman", "microservices"],
@@ -207,15 +175,7 @@ export const SKILLS: SkillNodeData[] = [
       "My go-to Java framework for building REST APIs, wiring dependencies, and shipping backend services.",
     focus: "Core framework in my professional and backend project work.",
     evidenceKind: "documented",
-    relatedIds: [
-      "java",
-      "rest-apis",
-      "microservices",
-      "ddd",
-      "mysql",
-      "redis",
-      "maven",
-    ],
+    relatedIds: ["java", "rest-apis", "microservices", "ddd", "mysql", "redis", "maven"],
     linkedProjects: ["ticketcorner"],
     linkedExperience: ["circles-life"],
   },
@@ -241,15 +201,7 @@ export const SKILLS: SkillNodeData[] = [
       "Splitting larger systems into focused services that deploy independently and communicate over APIs or events.",
     focus: "Scalable service design paired with Spring Boot and Docker.",
     evidenceKind: "documented",
-    relatedIds: [
-      "spring-boot",
-      "rest-apis",
-      "ddd",
-      "kafka",
-      "rabbitmq",
-      "event-driven",
-      "docker",
-    ],
+    relatedIds: ["spring-boot", "rest-apis", "ddd", "kafka", "rabbitmq", "event-driven", "docker"],
     linkedProjects: [],
     linkedExperience: ["circles-life"],
   },
@@ -273,8 +225,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "MariaDB",
     categoryId: "databases",
     tier: 2,
-    summary:
-      "Open-source MySQL-compatible database used for structured relational storage.",
+    summary: "Open-source MySQL-compatible database used for structured relational storage.",
     focus: "Works alongside MySQL and DataGrip in relational backend setups.",
     evidenceKind: "inferred",
     relatedIds: ["mysql", "datagrip", "docker"],
@@ -286,8 +237,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "Redis",
     categoryId: "databases",
     tier: 3,
-    summary:
-      "Fast in-memory store for caching frequent lookups and holding short-lived state.",
+    summary: "Fast in-memory store for caching frequent lookups and holding short-lived state.",
     focus: "Takes read pressure off the primary database in containerized stacks.",
     evidenceKind: "documented",
     relatedIds: ["spring-boot", "microservices", "mysql"],
@@ -301,8 +251,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "RabbitMQ",
     categoryId: "messaging",
     tier: 2,
-    summary:
-      "Message broker for background queues, routing exchanges, and reliable async jobs.",
+    summary: "Message broker for background queues, routing exchanges, and reliable async jobs.",
     focus: "Keeps heavy tasks off the main request-response path.",
     evidenceKind: "inferred",
     relatedIds: ["microservices", "event-driven", "kafka"],
@@ -314,8 +263,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "Apache Kafka",
     categoryId: "messaging",
     tier: 3,
-    summary:
-      "Distributed event log for streaming high-volume updates across services.",
+    summary: "Distributed event log for streaming high-volume updates across services.",
     focus: "Passes domain events reliably between decoupled services.",
     evidenceKind: "inferred",
     relatedIds: ["microservices", "rabbitmq", "event-driven"],
@@ -342,17 +290,11 @@ export const SKILLS: SkillNodeData[] = [
     name: "HTML",
     categoryId: "frontend",
     tier: 0,
-    summary:
-      "Clean, semantic markup and accessible document structure across web projects.",
+    summary: "Clean, semantic markup and accessible document structure across web projects.",
     focus: "Where every web interface starts.",
     evidenceKind: "documented",
     relatedIds: ["css", "javascript", "react"],
-    linkedProjects: [
-      "portfolio",
-      "life-below-water",
-      "flame-jumper",
-      "expense-tracker",
-    ],
+    linkedProjects: ["portfolio", "life-below-water", "flame-jumper", "expense-tracker"],
     linkedExperience: [],
   },
   {
@@ -360,8 +302,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "CSS",
     categoryId: "frontend",
     tier: 1,
-    summary:
-      "Layouts, custom CSS variables, and lightweight animations without heavy libraries.",
+    summary: "Layouts, custom CSS variables, and lightweight animations without heavy libraries.",
     focus: "Drives theme tokens and responsive styling.",
     evidenceKind: "documented",
     relatedIds: ["html", "tailwind", "javascript"],
@@ -386,8 +327,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "TypeScript",
     categoryId: "frontend",
     tier: 3,
-    summary:
-      "Static types for React and Angular components, API payloads, and UI state.",
+    summary: "Static types for React and Angular components, API payloads, and UI state.",
     focus: "Catches contract mismatches early across frontend projects.",
     evidenceKind: "documented",
     relatedIds: ["javascript", "react", "tailwind"],
@@ -399,8 +339,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "Tailwind CSS",
     categoryId: "frontend",
     tier: 3,
-    summary:
-      "Fast utility styling paired with CSS variables for consistent light and dark themes.",
+    summary: "Fast utility styling paired with CSS variables for consistent light and dark themes.",
     focus: "How I style React and Next.js interfaces quickly without messy stylesheets.",
     evidenceKind: "documented",
     relatedIds: ["css", "typescript", "react"],
@@ -412,8 +351,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "React",
     categoryId: "frontend",
     tier: 4,
-    summary:
-      "Building interactive component UIs in Vite and Next.js App Router.",
+    summary: "Building interactive component UIs in Vite and Next.js App Router.",
     focus: "Main frontend library I reach for on full-stack projects.",
     evidenceKind: "documented",
     relatedIds: ["typescript", "tailwind", "javascript"],
@@ -427,8 +365,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "Git",
     categoryId: "devops",
     tier: 0,
-    summary:
-      "Branching, clean commits, and collaboration across personal and group repos.",
+    summary: "Branching, clean commits, and collaboration across personal and group repos.",
     focus: "Everyday version control across all my projects.",
     evidenceKind: "documented",
     relatedIds: ["gitlab-ci", "linux"],
@@ -447,8 +384,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "Linux",
     categoryId: "devops",
     tier: 1,
-    summary:
-      "Comfortable in the terminal for local tooling, logs, and container environments.",
+    summary: "Comfortable in the terminal for local tooling, logs, and container environments.",
     focus: "Everyday dev environment and production container target.",
     evidenceKind: "inferred",
     relatedIds: ["git", "docker", "gitlab-ci"],
@@ -460,8 +396,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "Maven",
     categoryId: "devops",
     tier: 1,
-    summary:
-      "Dependency management, builds, and test runs for Java and Spring Boot projects.",
+    summary: "Dependency management, builds, and test runs for Java and Spring Boot projects.",
     focus: "Keeps Java multi-module builds predictable.",
     evidenceKind: "documented",
     relatedIds: ["java", "spring-boot", "gitlab-ci"],
@@ -473,8 +408,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "Postman",
     categoryId: "devops",
     tier: 2,
-    summary:
-      "Testing API endpoints, inspecting payloads, and debugging auth headers.",
+    summary: "Testing API endpoints, inspecting payloads, and debugging auth headers.",
     focus: "Quick sanity checks while building backend routes.",
     evidenceKind: "inferred",
     relatedIds: ["rest-apis", "spring-boot"],
@@ -486,8 +420,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "DataGrip",
     categoryId: "devops",
     tier: 2,
-    summary:
-      "Browsing schemas, writing queries, and checking live database state.",
+    summary: "Browsing schemas, writing queries, and checking live database state.",
     focus: "My main SQL client when working with MySQL and MariaDB.",
     evidenceKind: "inferred",
     relatedIds: ["mysql", "mariadb"],
@@ -499,8 +432,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "Docker",
     categoryId: "devops",
     tier: 3,
-    summary:
-      "Packing apps, databases, and caches into containers that run the same anywhere.",
+    summary: "Packing apps, databases, and caches into containers that run the same anywhere.",
     focus: "Used Docker Compose to wire Postgres, Redis, backend, frontend, and Nginx together.",
     evidenceKind: "documented",
     relatedIds: ["linux", "microservices", "gitlab-ci", "mariadb"],
@@ -512,8 +444,7 @@ export const SKILLS: SkillNodeData[] = [
     name: "GitLab CI/CD",
     categoryId: "devops",
     tier: 4,
-    summary:
-      "Automated test, build, and deployment pipelines on every push.",
+    summary: "Automated test, build, and deployment pipelines on every push.",
     focus: "Keeps builds verified before changes land.",
     evidenceKind: "inferred",
     relatedIds: ["git", "docker", "maven", "linux"],
@@ -527,22 +458,11 @@ export const SKILLS: SkillNodeData[] = [
     name: "Python",
     categoryId: "ai-ml",
     tier: 0,
-    summary:
-      "Used for both FastAPI backend APIs and Applied AI reinforcement learning coursework.",
+    summary: "Used for both FastAPI backend APIs and Applied AI reinforcement learning coursework.",
     focus: "Bridges my Occacia backend work and my ML notebooks.",
     evidenceKind: "documented",
-    relatedIds: [
-      "jupyter",
-      "reinforcement-learning",
-      "git",
-      "docker",
-      "rest-apis",
-    ],
-    linkedProjects: [
-      "adaptive-traffic-signal",
-      "occacia",
-      "py-progress-tracker",
-    ],
+    relatedIds: ["jupyter", "reinforcement-learning", "git", "docker", "rest-apis"],
+    linkedProjects: ["adaptive-traffic-signal", "occacia", "py-progress-tracker"],
     linkedExperience: [],
   },
   {
@@ -579,8 +499,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Circles.Life",
     title: "Software Engineering Intern / Backend Software Engineering",
     period: "2+ years professional experience",
-    summary:
-      "Working on backend services in Java and Spring Boot.",
+    summary: "Working on backend services in Java and Spring Boot.",
     responsibilities: [
       "Building and maintaining Java and Spring Boot backend services.",
       "Working on API design, reliability, and day-to-day backend engineering tasks.",
@@ -623,8 +542,7 @@ export const PROJECTS: ProjectItem[] = [
     name: "Occacia",
     scope: "Academic",
     purpose: "University SDGP: AI-Powered Occasion Planning Marketplace",
-    description:
-      "Built the backend without AI tools for our Y3-12 group marketplace project.",
+    description: "Built the backend without AI tools for our Y3-12 group marketplace project.",
     technologies: [
       "Python",
       "FastAPI",
@@ -649,15 +567,7 @@ export const PROJECTS: ProjectItem[] = [
     purpose: "University OOP module & multi-platform booking system",
     description:
       "A movie ticket booking system first built for the university Object-Oriented Programming module without agentic tools, starting as a concurrent Java CLI simulation and expanded with Spring Boot, Angular, and Kotlin clients.",
-    technologies: [
-      "Java",
-      "Spring Boot",
-      "MySQL",
-      "Angular",
-      "TypeScript",
-      "Kotlin",
-      "Maven",
-    ],
+    technologies: ["Java", "Spring Boot", "MySQL", "Angular", "TypeScript", "Kotlin", "Maven"],
     highlights: [
       "cli-java: Multi-threaded producer-consumer TicketPool simulation written without agentic tools.",
       "backend-springboot: Spring Boot REST API with JPA/Hibernate, validation, and MySQL/H2 storage.",
@@ -685,9 +595,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Cross-platform Flutter app built in a single day, self-taught without prior Flutter experience or agentic tools.",
     technologies: ["Flutter", "Dart", "Material Design"],
-    highlights: [
-      "Learned the basics and shipped the app in one day without agentic tools.",
-    ],
+    highlights: ["Learned the basics and shipped the app in one day without agentic tools."],
     githubUrl: "https://github.com/dilruk25/community-care",
   },
   {
@@ -698,9 +606,7 @@ export const PROJECTS: ProjectItem[] = [
     description:
       "Console seat reservation and ticket management system built in Java without AI tools.",
     technologies: ["Java"],
-    highlights: [
-      "Modeled around PlaneManagement, Person, and Ticket classes without AI tools.",
-    ],
+    highlights: ["Modeled around PlaneManagement, Person, and Ticket classes without AI tools."],
     githubUrl: "https://github.com/dilruk25/plane-booking-system",
   },
   {
@@ -734,13 +640,7 @@ export const PROJECTS: ProjectItem[] = [
     purpose: "Interactive rainy-night workspace portfolio",
     description:
       "My personal site built with Next.js App Router, TypeScript, Tailwind CSS, Motion, and Catppuccin Mocha/Latte themes.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "React",
-      "Tailwind CSS",
-      "Motion",
-    ],
+    technologies: ["Next.js", "TypeScript", "React", "Tailwind CSS", "Motion"],
     highlights: [
       "Click the monitor in the hero to open a simulated command terminal.",
       "Interactive skill tree and dual Catppuccin Mocha/Latte themes.",
@@ -752,8 +652,7 @@ export const PROJECTS: ProjectItem[] = [
     name: "Flame Jumper: Red Cap Rescue",
     scope: "Academic",
     purpose: "2D browser game",
-    description:
-      "A 2D browser game built with JavaScript, HTML, and CSS.",
+    description: "A 2D browser game built with JavaScript, HTML, and CSS.",
     technologies: ["JavaScript", "HTML", "CSS"],
     highlights: ["Runs right in the browser using plain JavaScript."],
     githubUrl: "https://github.com/dilruk25/Flame-Jumper-Red-Cap-Rescue",
@@ -763,8 +662,7 @@ export const PROJECTS: ProjectItem[] = [
     name: "PyProgressTracker",
     scope: "Academic",
     purpose: "Graphical student progression tracker",
-    description:
-      "Python script that calculates and plots student module progression outcomes.",
+    description: "Python script that calculates and plots student module progression outcomes.",
     technologies: ["Python", "Git"],
     highlights: ["Plots student progression results graphically."],
     githubUrl: "https://github.com/dilruk25/PyProgressTracker",
@@ -774,8 +672,7 @@ export const PROJECTS: ProjectItem[] = [
     name: "Expense Tracker",
     scope: "Personal",
     purpose: "Web-based personal expense utility",
-    description:
-      "Lightweight browser tool for logging and keeping track of daily expenses.",
+    description: "Lightweight browser tool for logging and keeping track of daily expenses.",
     technologies: ["HTML", "CSS", "JavaScript"],
     highlights: ["Runs purely as static HTML, CSS, and JavaScript."],
     githubUrl: "https://github.com/dilruk25/expense-tracker",

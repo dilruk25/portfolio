@@ -2,11 +2,7 @@
 
 import * as React from "react";
 import { ArrowRight, Compass } from "lucide-react";
-import {
-  SKILL_CATEGORIES,
-  SKILLS,
-  type SkillCategoryId,
-} from "@/lib/portfolio-data";
+import { SKILL_CATEGORIES, SKILLS, type SkillCategoryId } from "@/lib/portfolio-data";
 import SkillNode from "@/components/progression/SkillNode";
 import SkillTimeline from "@/components/progression/SkillTimeline";
 import { Button } from "@/components/ui/button";
@@ -44,10 +40,7 @@ export default function SkillTree({
   );
 
   return (
-    <section
-      id="progression"
-      className="border-t border-border/60 py-12 md:py-24"
-    >
+    <section id="progression" className="border-t border-border/60 py-12 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-3">
           <p className="inline-flex items-center gap-2 font-mono text-xs text-ctp-mauve uppercase">
@@ -58,11 +51,10 @@ export default function SkillTree({
             Interactive Technology Progression
           </h2>
           <p className="text-sm leading-relaxed text-ctp-subtext1 sm:text-base">
-            Select any node to trace how backend services, databases, messaging
-            brokers, frontend tools, and DevOps workflows connect, separating
-            documented evidence (<span className="font-mono text-ctp-teal">doc</span>)
-            from illustrative progression paths (
-            <span className="font-mono text-ctp-subtext0">path</span>).
+            Select any node to trace how backend services, databases, messaging brokers, frontend
+            tools, and DevOps workflows connect, separating documented evidence (
+            <span className="font-mono text-ctp-teal">doc</span>) from illustrative progression
+            paths (<span className="font-mono text-ctp-subtext0">path</span>).
           </p>
         </div>
 
@@ -100,9 +92,7 @@ export default function SkillTree({
                 aria-selected={active}
                 onClick={() => {
                   onCategoryChange(category.id);
-                  const firstSkill = SKILLS.find(
-                    (s) => s.categoryId === category.id
-                  );
+                  const firstSkill = SKILLS.find((s) => s.categoryId === category.id);
                   if (firstSkill) onSelectSkill(firstSkill.id);
                 }}
                 className={cn(
@@ -122,9 +112,9 @@ export default function SkillTree({
         <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           <div className="min-w-0 space-y-4">
             {visibleCategories.map((category) => {
-              const categorySkills = SKILLS.filter(
-                (s) => s.categoryId === category.id
-              ).sort((a, b) => a.tier - b.tier);
+              const categorySkills = SKILLS.filter((s) => s.categoryId === category.id).sort(
+                (a, b) => a.tier - b.tier
+              );
 
               return (
                 <div
@@ -141,8 +131,7 @@ export default function SkillTree({
                       {category.label}
                     </h3>
                     <span className="font-mono text-[11px] text-ctp-subtext0">
-                      {categorySkills.length}{" "}
-                      {categorySkills.length === 1 ? "node" : "nodes"}
+                      {categorySkills.length} {categorySkills.length === 1 ? "node" : "nodes"}
                     </span>
                   </div>
 
@@ -150,12 +139,14 @@ export default function SkillTree({
                   <div className="flex flex-wrap items-center gap-2">
                     {categorySkills.map((skill, idx) => {
                       const isSelected = skill.id === selectedSkill.id;
-                      const isConnected =
-                        !isSelected && relatedSet.has(skill.id);
+                      const isConnected = !isSelected && relatedSet.has(skill.id);
                       const isDimmed = !relatedSet.has(skill.id);
 
                       return (
-                        <div key={skill.id} className="inline-flex max-w-full items-center gap-1.5 sm:gap-2">
+                        <div
+                          key={skill.id}
+                          className="inline-flex max-w-full items-center gap-1.5 sm:gap-2"
+                        >
                           <SkillNode
                             skill={skill}
                             accentVar={category.accentVar}
@@ -180,10 +171,7 @@ export default function SkillTree({
           </div>
 
           <div className="min-w-0 lg:sticky lg:top-20 lg:max-h-[calc(100svh-6rem)] lg:overflow-y-auto">
-            <SkillTimeline
-              skill={selectedSkill}
-              onSelectSkill={onSelectSkill}
-            />
+            <SkillTimeline skill={selectedSkill} onSelectSkill={onSelectSkill} />
           </div>
         </div>
       </div>

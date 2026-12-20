@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  ALLOWED_COMMANDS,
-  executeTerminalCommand,
-  getMatchingCommands,
-} from "./TerminalCommands";
+import { ALLOWED_COMMANDS, executeTerminalCommand, getMatchingCommands } from "./TerminalCommands";
 
 describe("TerminalCommands", () => {
   it("executes every command on the explicit allowlist safely", () => {
@@ -42,9 +38,7 @@ describe("TerminalCommands", () => {
     const result = executeTerminalCommand("education");
     expect(result.kind).toBe("output");
     if (result.kind === "output") {
-      expect(result.lines.some((l) => l.text.includes("Mahinda College"))).toBe(
-        true
-      );
+      expect(result.lines.some((l) => l.text.includes("Mahinda College"))).toBe(true);
     }
   });
 

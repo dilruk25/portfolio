@@ -11,9 +11,7 @@ interface RainyWorkspaceProps {
   onOpenTerminal: () => void;
 }
 
-export default function RainyWorkspace({
-  onOpenTerminal,
-}: RainyWorkspaceProps) {
+export default function RainyWorkspace({ onOpenTerminal }: RainyWorkspaceProps) {
   return (
     <section
       id="workspace"
@@ -29,16 +27,14 @@ export default function RainyWorkspace({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="flex min-w-0 max-w-xl flex-col items-start gap-3.5 sm:gap-4 lg:pointer-events-auto lg:max-w-[35%] 2xl:max-w-xl"
+            className="flex max-w-xl min-w-0 flex-col items-start gap-3.5 sm:gap-4 lg:pointer-events-auto lg:max-w-[35%] 2xl:max-w-xl"
           >
             <div className="space-y-2 sm:space-y-2.5">
               <h1 className="text-2xl font-bold tracking-tight text-ctp-text sm:text-4xl lg:text-[2.25rem] xl:text-5xl 2xl:text-6xl">
                 {IDENTITY.name}
               </h1>
               <p className="font-mono text-xs font-medium text-ctp-teal sm:text-base 2xl:text-lg">
-                <span className="block">
-                  Software Engineer | Backend-focused
-                </span>
+                <span className="block">Software Engineer | Backend-focused</span>
                 <span className="block">Full-stack curious</span>
               </p>
             </div>
