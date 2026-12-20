@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 
 export default function Footer() {
@@ -8,13 +9,13 @@ export default function Footer() {
           <span className="text-ctp-mauve">/</span> Dilruk Jayasinghe ·
           Catppuccin Mocha &amp; Latte
         </p>
-        <a
-          href="#workspace"
+        <Link
+          href="/#workspace"
           className="inline-flex items-center gap-1 font-mono text-ctp-subtext1 transition-colors hover:text-ctp-teal"
         >
           <span>Back to workspace</span>
           <ArrowUp className="size-3.5" aria-hidden="true" />
-        </a>
+        </Link>
       </div>
     </footer>
   );

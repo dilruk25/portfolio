@@ -42,12 +42,12 @@ export default function Navbar() {
         <ul className="hidden items-center gap-5 lg:flex">
           {NAV_LINKS.map((item) => (
             <li key={item.href}>
-              <a
+              <Link
                 href={item.href}
                 className="text-xs font-medium text-ctp-subtext1 transition-colors hover:text-ctp-teal"
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -87,13 +87,13 @@ export default function Navbar() {
           <ul className="grid grid-cols-2 gap-2">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className="block rounded-lg px-3 py-2 text-sm text-ctp-subtext1 transition-colors hover:bg-ctp-surface0 hover:text-ctp-text"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

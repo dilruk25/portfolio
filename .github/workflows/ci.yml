@@ -65,6 +65,16 @@ jobs:
       - name: Build Application
         run: npm run build
 
+      - name: Verify GitHub Pages BasePath Export
+        env:
+          NEXT_PUBLIC_BASE_PATH: /portfolio
+        run: |
+          npm run build
+          if grep -rnE 'href="/#' out/index.html out/404.html out/projects/index.html; then
+            echo "Error: found unprefixed root-relative fragment link in basePath export."
+            exit 1
+          fi
+
   test:
     name: Unit and Integrity Tests
     runs-on: ubuntu-latest

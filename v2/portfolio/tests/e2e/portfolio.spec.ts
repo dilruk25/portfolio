@@ -352,6 +352,26 @@ test.describe("Portfolio UI integration", () => {
     }
   });
 
+  test("navigates via desktop navbar links and footer back-to-top link", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(isMobile, "Desktop navbar is hidden below lg breakpoint");
+
+    await page.goto("/");
+    await page
+      .getByRole("navigation", { name: "Primary navigation" })
+      .getByRole("link", { name: "Skills" })
+      .click();
+    await page.waitForURL(/#skills$/);
+
+    await page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "Back to workspace" })
+      .click();
+    await page.waitForURL(/#workspace$/);
+  });
+
   test("redirects /projects route to /#projects", async ({ page }) => {
     await page.goto("/projects");
     await page.waitForURL(/#projects$/);
