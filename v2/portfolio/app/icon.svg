@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .bg { fill: #11111b; stroke: #313244; }
+    .slash { stroke: #cba6f7; }
+    .mark { stroke: #cdd6f4; }
+    .accent { fill: #94e2d5; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #eff1f5; stroke: #bcc0cc; }
+      .slash { stroke: #8839ef; }
+      .mark { stroke: #4c4f69; }
+      .accent { fill: #179299; }
+    }
+  </style>
+  <rect class="bg" x="2" y="2" width="60" height="60" rx="14" stroke-width="2" />
+  <path
+    class="slash"
+    d="M25 16 L14 48"
+    fill="none"
+    stroke-width="7"
+    stroke-linecap="round"
+  />
+  <path
+    class="mark"
+    d="M47 16 L47 46 M47 30 A9.5 8.5 0 1 0 47 45"
+    fill="none"
+    stroke-width="6.5"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <rect class="accent" x="20" y="46" width="11" height="4.5" rx="2.25" />
+</svg>
