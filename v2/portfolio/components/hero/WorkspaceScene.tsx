@@ -65,7 +65,6 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
         src={`${BASE_PATH}/images/workspace-latte.jpg`}
         alt="Anime illustration of a bearded software engineer coding by a large rainy overcast window"
         fill
-        priority
         sizes="100vw"
         className="object-cover dark:hidden"
       />
@@ -75,7 +74,6 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
         src={`${BASE_PATH}/images/workspace-mocha.jpg`}
         alt="Anime illustration of a bearded software engineer coding by a large rainy-night city window"
         fill
-        priority
         sizes="100vw"
         className="hidden object-cover dark:block"
       />

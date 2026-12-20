@@ -334,6 +334,14 @@ test.describe("Portfolio UI integration", () => {
     expect(await sitemapRes.text()).toContain("https://dilruk25.github.io/portfolio/");
   });
 
+  test("opens interactive terminal from navbar on non-home routes", async ({ page }) => {
+    await page.goto("/404.html");
+    await page.getByRole("button", { name: "Open interactive terminal" }).click();
+    await expect(
+      page.getByRole("dialog", { name: "Interactive developer workspace terminal" })
+    ).toBeVisible();
+  });
+
   test("redirects /projects route to /#projects", async ({ page }) => {
     await page.goto("/projects");
     await page.waitForURL(/#projects$/);

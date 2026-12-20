@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import SlashCursor from "@/components/cursor/SlashCursor";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import TerminalHost from "@/components/terminal/TerminalHost";
 import { CONTACT_LINKS, IDENTITY } from "@/lib/portfolio-data";
 
 const SITE_URL = "https://dilruk25.github.io/portfolio/";
@@ -110,9 +110,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInitScript}
-        </Script>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-background font-sans text-foreground`}
@@ -123,6 +121,7 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <SlashCursor />
+          <TerminalHost />
           <div className="relative flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>

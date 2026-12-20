@@ -35,13 +35,23 @@ jobs:
         run: npm ci
 
       - name: Run Checks and Build
-        env:
-          NEXT_PUBLIC_BASE_PATH: /portfolio
         run: |
+          npm run format:check
           npm run lint
           npm run typecheck
           npm run test:unit
           npm run build
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Browser Integration Tests
+        run: npm run test:integration
+
+      - name: Verify GitHub Pages BasePath Export
+        env:
+          NEXT_PUBLIC_BASE_PATH: /portfolio
+        run: npm run build
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2

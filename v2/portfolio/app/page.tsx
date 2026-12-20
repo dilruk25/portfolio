@@ -4,7 +4,6 @@ import * as React from "react";
 import { motion, useScroll } from "motion/react";
 import type { SkillCategoryId } from "@/lib/portfolio-data";
 import RainyWorkspace from "@/components/hero/RainyWorkspace";
-import TerminalWindow from "@/components/terminal/TerminalWindow";
 import SkillTree from "@/components/progression/SkillTree";
 import SkillCards from "@/components/skills/SkillCards";
 import ExperienceTimeline from "@/components/experience/ExperienceTimeline";
@@ -22,7 +21,6 @@ const MARGIN_RAIN = [
 ];
 
 export default function HomePage() {
-  const [terminalOpen, setTerminalOpen] = React.useState(false);
   const [activeCategory, setActiveCategory] = React.useState<SkillCategoryId | "all">("all");
   const [selectedSkillId, setSelectedSkillId] = React.useState("java");
   const contentRef = React.useRef<HTMLDivElement>(null);
@@ -32,12 +30,8 @@ export default function HomePage() {
     offset: ["start start", "end end"],
   });
 
-  React.useEffect(() => {
-    const onOpenTerminal = () => setTerminalOpen(true);
-    window.addEventListener("portfolio:open-terminal", onOpenTerminal);
-    return () => {
-      window.removeEventListener("portfolio:open-terminal", onOpenTerminal);
-    };
+  const handleOpenTerminal = React.useCallback(() => {
+    window.dispatchEvent(new CustomEvent("portfolio:open-terminal"));
   }, []);
 
   const handleInspectCategory = React.useCallback(
@@ -50,9 +44,7 @@ export default function HomePage() {
 
   return (
     <>
-      <RainyWorkspace onOpenTerminal={() => setTerminalOpen(true)} />
-
-      <TerminalWindow open={terminalOpen} onClose={() => setTerminalOpen(false)} />
+      <RainyWorkspace onOpenTerminal={handleOpenTerminal} />
 
       <div ref={contentRef} className="editorial-canvas relative">
         {/* Tactile film grain, architectural frame rails, and scroll-linked rail */}
