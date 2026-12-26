@@ -367,6 +367,16 @@ test.describe("Portfolio UI integration", () => {
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);
     expect(await sitemapRes.text()).toContain("https://dilruk25.github.io/portfolio/");
+
+    const llmsRes = await request.get("/llms.txt");
+    expect(llmsRes.status()).toBe(200);
+    expect(await llmsRes.text()).toContain("# Dilruk Jayasinghe");
+
+    const heroLoadingModes = await page
+      .locator("#workspace img")
+      .evaluateAll((imgs) => imgs.map((img) => (img as HTMLImageElement).loading));
+    expect(heroLoadingModes.length).toBe(2);
+    expect(heroLoadingModes.every((mode) => mode === "eager")).toBe(true);
   });
 
   test("opens interactive terminal from navbar on non-home routes", async ({ page }) => {

@@ -1,0 +1,13 @@
+# Dilruk Jayasinghe
+
+> Backend-focused Software Engineer working with Java, Spring Boot, distributed systems, and full-stack web craft.
+
+## Portfolio
+- [Portfolio Home](https://dilruk25.github.io/portfolio/)
+- [Sitemap](https://dilruk25.github.io/portfolio/sitemap.xml)
+
+## Profiles
+- [GitHub](https://github.com/dilruk25)
+- [LinkedIn](https://www.linkedin.com/in/dilruk-jayasinghe-842839283)
+- [LeetCode](https://leetcode.com/dilruk25/)
+- [Stack Overflow](https://stackoverflow.com/users/22343313/dilruk-jayasinghe)
