@@ -156,6 +156,7 @@ export default function ProjectShowcase() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noreferrer noopener"
+                        aria-label={`GitHub repository for ${project.name}`}
                         className="inline-flex items-center gap-1.5 font-mono text-xs text-ctp-mauve hover:text-ctp-teal"
                       >
                         <GitBranch className="size-3.5" aria-hidden="true" />

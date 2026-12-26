@@ -31,8 +31,9 @@ export default function SkillNode({
           ? "border-ctp-mauve bg-ctp-surface0 text-ctp-text shadow-sm"
           : connected
             ? "border-ctp-teal/70 bg-ctp-mantle text-ctp-text"
-            : "border-border bg-ctp-base/75 text-ctp-subtext1 hover:border-ctp-surface2 hover:text-ctp-text",
-        dimmed && "opacity-70 hover:opacity-95 dark:opacity-45 dark:hover:opacity-90"
+            : dimmed
+              ? "border-border/60 bg-ctp-base/40 text-ctp-overlay2 hover:border-ctp-surface2 hover:bg-ctp-base/75 hover:text-ctp-text"
+              : "border-border bg-ctp-base/75 text-ctp-subtext1 hover:border-ctp-surface2 hover:text-ctp-text"
       )}
       style={
         selected
@@ -41,7 +42,10 @@ export default function SkillNode({
       }
     >
       <span
-        className="size-2 shrink-0 rounded-full transition-transform group-hover:scale-125"
+        className={cn(
+          "size-2 shrink-0 rounded-full transition-transform group-hover:scale-125",
+          dimmed && "opacity-55"
+        )}
         style={{ backgroundColor: accentVar }}
         aria-hidden="true"
       />

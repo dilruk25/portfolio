@@ -98,6 +98,12 @@ test.describe("Portfolio UI integration", () => {
     });
     await expect(inspector.getByRole("heading", { name: "Java" })).toBeVisible();
 
+    const dimmedOpacityValues = await page
+      .locator('#progression button[aria-pressed="false"]')
+      .evaluateAll((buttons) => buttons.map((b) => getComputedStyle(b).opacity));
+    expect(dimmedOpacityValues.length).toBeGreaterThan(0);
+    expect(dimmedOpacityValues.every((value) => value === "1")).toBe(true);
+
     await page.getByRole("tab", { name: "AI & ML" }).click();
     await expect(inspector.getByRole("heading", { name: "Python" })).toBeVisible();
 
@@ -143,6 +149,14 @@ test.describe("Portfolio UI integration", () => {
 
     await projectsSection.getByRole("button", { name: "All", exact: true }).click();
     await expect(projectsSection.getByRole("heading", { name: "Occacia" })).toBeVisible();
+
+    const githubLinkNames = await projectsSection
+      .locator('a[href*="github.com"]')
+      .evaluateAll((links) =>
+        links.map((a) => a.getAttribute("aria-label") ?? a.textContent?.trim())
+      );
+    expect(githubLinkNames.length).toBeGreaterThan(1);
+    expect(new Set(githubLinkNames).size).toBe(githubLinkNames.length);
   });
 
   test("shows shaking slash cursor only on fine-pointer desktop without reduced motion", async ({
