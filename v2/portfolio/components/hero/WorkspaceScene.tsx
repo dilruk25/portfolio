@@ -59,7 +59,7 @@ function RainStreaks() {
 
 export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) {
   return (
-    <div className="relative aspect-video w-full overflow-hidden select-none">
+    <div className="relative aspect-video w-full shrink-0 overflow-hidden select-none">
       {/* Catppuccin Latte (soft overcast daylight workspace) */}
       <Image
         src={`${BASE_PATH}/images/workspace-latte.webp`}
@@ -167,10 +167,6 @@ export default function WorkspaceScene({ onOpenTerminal }: WorkspaceSceneProps) 
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 hidden w-[44%] bg-gradient-to-r from-ctp-base via-ctp-base/80 to-transparent lg:block"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-ctp-base to-transparent xl:block"
       />
 
       {/* Interactive Monitor Hotspot (coords tuned per theme illustration) */}

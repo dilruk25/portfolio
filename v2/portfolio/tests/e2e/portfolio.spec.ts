@@ -238,6 +238,8 @@ test.describe("Portfolio UI integration", () => {
       { width: 768, height: 1024 },
       { width: 1024, height: 768 },
       { width: 1440, height: 900 },
+      { width: 1920, height: 920 },
+      { width: 2560, height: 1080 },
       { width: 2560, height: 1440 },
     ];
 
@@ -248,6 +250,7 @@ test.describe("Portfolio UI integration", () => {
       await page.setViewportSize(vp);
       const metrics = await page.evaluate(() => {
         const header = document.querySelector("header")?.getBoundingClientRect();
+        const ws = document.querySelector("#workspace")?.getBoundingClientRect();
         const img = document.querySelector("#workspace img")?.getBoundingClientRect();
         const heroText = document
           .querySelector("#workspace h1")
@@ -262,24 +265,42 @@ test.describe("Portfolio UI integration", () => {
         return {
           scrollWidth: document.documentElement.scrollWidth,
           innerWidth: window.innerWidth,
-          topGap: header && img ? Math.round(img.top - header.bottom) : 999,
+          imgWidth: img ? Math.round(img.width) : 0,
+          headerBottom: header ? Math.round(header.bottom) : 0,
+          topGap: header && ws ? Math.round(ws.top - header.bottom) : 999,
           scrollCueBottom: scrollCue ? Math.round(scrollCue.bottom) : 9999,
           heroTextRight: heroText ? Math.round(heroText.right) : 0,
           monitorLeft: monitor ? Math.round(monitor.left) : 0,
+          monitorTop: monitor ? Math.round(monitor.top) : 0,
+          monitorBottom: monitor ? Math.round(monitor.bottom) : 9999,
         };
       });
 
-      expect(metrics.scrollWidth, `${vp.width}px overflow`).toBeLessThanOrEqual(metrics.innerWidth);
-      expect(metrics.topGap, `${vp.width}px top gap`).toBeLessThanOrEqual(2);
-      expect(metrics.scrollCueBottom, `${vp.width}px scroll cue below fold`).toBeLessThanOrEqual(
-        vp.height
+      expect(metrics.scrollWidth, `${vp.width}x${vp.height} overflow`).toBeLessThanOrEqual(
+        metrics.innerWidth
       );
+      expect(metrics.imgWidth, `${vp.width}x${vp.height} hero image not full width`).toBe(
+        metrics.innerWidth
+      );
+      expect(metrics.topGap, `${vp.width}x${vp.height} top gap`).toBeLessThanOrEqual(2);
+      expect(
+        metrics.scrollCueBottom,
+        `${vp.width}x${vp.height} scroll cue below fold`
+      ).toBeLessThanOrEqual(vp.height);
 
       if (vp.width >= 1024) {
         expect(
           metrics.heroTextRight,
-          `${vp.width}px hero text overlaps Latte monitor`
+          `${vp.width}x${vp.height} hero text overlaps Latte monitor`
         ).toBeLessThan(metrics.monitorLeft);
+        expect(
+          metrics.monitorTop,
+          `${vp.width}x${vp.height} monitor clipped at top`
+        ).toBeGreaterThanOrEqual(metrics.headerBottom);
+        expect(
+          metrics.monitorBottom,
+          `${vp.width}x${vp.height} monitor clipped at bottom`
+        ).toBeLessThanOrEqual(vp.height);
       }
     }
   });

@@ -17,9 +17,15 @@ export default function RainyWorkspace({ onOpenTerminal }: RainyWorkspaceProps) 
       id="workspace"
       className="relative flex w-full flex-col justify-start overflow-hidden bg-ctp-base pb-8 lg:pb-0"
     >
-      {/* Full-bleed borderless anime workspace capped to viewport height */}
-      <div className="relative mx-auto w-full max-w-[calc((100svh-3.5rem)*16/9)]">
-        <WorkspaceScene onOpenTerminal={onOpenTerminal} />
+      {/* Full-bleed borderless anime workspace spanning viewport width */}
+      <div className="relative w-full">
+        <div className="relative flex w-full items-center overflow-hidden lg:max-h-[calc(100svh-3.5rem)]">
+          <WorkspaceScene onOpenTerminal={onOpenTerminal} />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ctp-base to-transparent"
+          />
+        </div>
 
         {/* Desktop overlay anchored in the calm left third of the workspace stage */}
         <div className="mx-auto max-w-2xl px-3.5 pt-6 sm:px-6 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:max-w-none lg:items-center lg:px-10 lg:pt-0 xl:px-16 2xl:px-24">
