@@ -372,6 +372,10 @@ test.describe("Portfolio UI integration", () => {
     expect(llmsRes.status()).toBe(200);
     expect(await llmsRes.text()).toContain("# Dilruk Jayasinghe");
 
+    const gscRes = await request.get("/google816eac7463b1b24e.html");
+    expect(gscRes.status()).toBe(200);
+    expect(await gscRes.text()).toBe("google-site-verification: google816eac7463b1b24e.html");
+
     const heroLoadingModes = await page
       .locator("#workspace img")
       .evaluateAll((imgs) => imgs.map((img) => (img as HTMLImageElement).loading));

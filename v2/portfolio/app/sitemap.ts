@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://dilruk25.github.io/portfolio/",
+      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
     },

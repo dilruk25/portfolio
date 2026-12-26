@@ -55,8 +55,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE_URL,
-        width: 1920,
-        height: 1080,
+        width: 1344,
+        height: 756,
         alt: "Dilruk Jayasinghe developer workspace illustration",
       },
     ],
